@@ -36,7 +36,7 @@ docker build -t vulbank-face-verification .
 docker run --rm -p 127.0.0.1:8000:8000 --env-file .env vulbank-face-verification
 ```
 
-Kiểm tra `GET /health` khi model đã nạp. Khi host API và dịch vụ khuôn mặt ở các máy khác nhau, cung cấp URL HTTPS cho Express. Docker chạy ứng dụng trên cổng 8000. Xem chi tiết thiết lập model, ngưỡng, API và kiểm thử trong [hướng dẫn Face Verification Service](services/face-verification-service/README.md).
+Docker tải sẵn `buffalo_sc` khi build. Trên Render, đặt `PORT=8000` và `FACE_MODEL_NAME=buffalo_sc` hoặc xóa cấu hình model cũ để dùng mặc định trong image. Kiểm tra `GET /health` khi model đã nạp. Khi host API và dịch vụ khuôn mặt ở các máy khác nhau, cung cấp URL HTTPS cho Express. Xem chi tiết thiết lập model, ngưỡng, API và kiểm thử trong [hướng dẫn Face Verification Service](services/face-verification-service/README.md).
 
 ### Express
 

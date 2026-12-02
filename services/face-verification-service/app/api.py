@@ -1,4 +1,5 @@
 import secrets
+from asyncio import Lock
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, File, HTTPException, Response, UploadFile
@@ -24,6 +25,7 @@ class VerificationResponse(BaseModel):
 
 def create_app(settings: Settings, verifier: FaceVerifier | None = None) -> FastAPI:
     active_verifier = verifier or FaceVerifier(settings, FaceProcessor(settings))
+    inference_lock = Lock()
     api_key_header = APIKeyHeader(name="X-Service-API-Key", auto_error=False)
 
     async def require_api_key(api_key: str | None = Depends(api_key_header)):
@@ -76,10 +78,11 @@ def create_app(settings: Settings, verifier: FaceVerifier | None = None) -> Fast
         candidate_image: UploadFile = File(description="Current image to verify (JPEG or PNG)"),
     ):
         response.headers["Cache-Control"] = "no-store"
-        reference_bytes = await read_bounded(reference_image)
-        candidate_bytes = await read_bounded(candidate_image)
         try:
-            result = await run_in_threadpool(active_verifier.verify, reference_bytes, candidate_bytes)
+            async with inference_lock:
+                reference_bytes = await read_bounded(reference_image)
+                candidate_bytes = await read_bounded(candidate_image)
+                result = await run_in_threadpool(active_verifier.verify, reference_bytes, candidate_bytes)
         except InvalidImageError as error:
             raise HTTPException(
                 status_code=422,

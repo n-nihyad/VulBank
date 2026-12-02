@@ -74,6 +74,8 @@ See [.env.example](.env.example). All settings use the `FACE_` prefix. `FACE_API
 
 ## Docker
 
+The image downloads `buffalo_sc` during the build. On the Render Face Service, set `FACE_MODEL_NAME=buffalo_sc` or remove an existing model override so the container uses the packaged model. Set `PORT=8000` and use `/health` to confirm startup. The container uses one worker and processes one verification at a time. The default decoded-image limit is 4,000,000 pixels per image.
+
 ```powershell
 docker build -t face-verification-service .
 docker run --rm -p 127.0.0.1:8000:8000 --env-file .env face-verification-service
@@ -81,7 +83,9 @@ docker run --rm -p 127.0.0.1:8000:8000 --env-file .env face-verification-service
 
 Create and configure `.env` from `.env.example` before running the container. Check startup from another terminal with `curl.exe http://127.0.0.1:8000/health`.
 
-For production, pin calibrated thresholds, persist/provision only the model cache if needed, restrict network exposure, terminate TLS at a trusted proxy, and apply authentication/rate limiting at the integration boundary. Never send or store biometric data without an approved purpose and retention policy.
+Recalibrate the match and review thresholds for the selected model with representative images before using it for banking decisions. To package another supported model, pass `--build-arg MODEL_PACK=<name>` and use a host with sufficient memory. Keep the build model and runtime model settings aligned.
+
+Local smoke test of the packaged image used a 512 MiB container with swap and external networking disabled. The health check and three identical-sample comparisons passed. Peak process RSS was approximately 278 MiB and Docker reported no OOM kill.
 
 ## Tests
 

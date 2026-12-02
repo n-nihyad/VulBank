@@ -24,6 +24,7 @@ class InsightFaceDetector:
     def initialize(self) -> None:
         from insightface.app import FaceAnalysis
 
+        cv2.setNumThreads(1)
         model = FaceAnalysis(
             name=self._model_name,
             allowed_modules=["detection", "recognition"],

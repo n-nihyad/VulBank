@@ -15,9 +15,9 @@ class Settings(BaseSettings):
     match_threshold: float = Field(ge=-1.0, le=1.0)
     review_threshold: float = Field(ge=-1.0, le=1.0)
     api_key: SecretStr = Field(min_length=32)
-    model_name: str = "buffalo_l"
+    model_name: str = "buffalo_sc"
     max_image_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
-    max_image_pixels: int = Field(default=25_000_000, gt=0)
+    max_image_pixels: int = Field(default=4_000_000, gt=0)
     min_image_width: int = Field(default=160, gt=0)
     min_image_height: int = Field(default=160, gt=0)
     min_blur_variance: float = Field(default=30.0, ge=0.0)

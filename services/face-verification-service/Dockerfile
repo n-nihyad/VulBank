@@ -1,7 +1,9 @@
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential libgl1 libglib2.0-0 libgomp1 \
@@ -12,8 +14,12 @@ WORKDIR /service
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+ARG MODEL_PACK=buffalo_sc
+ENV FACE_MODEL_NAME=${MODEL_PACK}
+RUN python -c "import os; from pathlib import Path; from insightface.utils.storage import ensure_available; path = Path(ensure_available('models', os.environ['FACE_MODEL_NAME'])); path.with_suffix('.zip').unlink(missing_ok=True)"
+
 COPY app ./app
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
