@@ -1,0 +1,1436 @@
+{
+  "writes": [
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/users/YK104DzrHZYtw6lw2jk8BBcazB12",
+        "fields": {
+          "uid": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "email": {
+            "stringValue": "nv@vb.test"
+          },
+          "role": {
+            "stringValue": "officer"
+          },
+          "fullName": {
+            "stringValue": "Nhân viên Demo"
+          },
+          "phone": {
+            "stringValue": "+84900000100"
+          },
+          "address": {
+            "stringValue": "VulBank Demo · TP. Hồ Chí Minh"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "searchName": {
+            "stringValue": "nhan vien demo"
+          },
+          "disabled": {
+            "booleanValue": false
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/users/0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "email": {
+            "stringValue": "kh1@vb.test"
+          },
+          "role": {
+            "stringValue": "customer"
+          },
+          "fullName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "phone": {
+            "stringValue": "+84900000101"
+          },
+          "address": {
+            "stringValue": "TP. Hồ Chí Minh · dữ liệu mẫu"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "ekycStatus": {
+            "stringValue": "pending"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "dailyLimitVnd": {
+            "integerValue": "100000000"
+          },
+          "dateOfBirth": {
+            "timestampValue": "1991-01-11T17:00:00.000Z"
+          },
+          "searchName": {
+            "stringValue": "nguyen minh an"
+          },
+          "disabled": {
+            "booleanValue": false
+          },
+          "ekycPhotoPath": {
+            "nullValue": null
+          },
+          "ekycOriginalPhotoPath": {
+            "nullValue": null
+          },
+          "ekycReferencePhotoPath": {
+            "nullValue": null
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/users/VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "email": {
+            "stringValue": "kh2@vb.test"
+          },
+          "role": {
+            "stringValue": "customer"
+          },
+          "fullName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "phone": {
+            "stringValue": "+84900000102"
+          },
+          "address": {
+            "stringValue": "TP. Hồ Chí Minh · dữ liệu mẫu"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "ekycStatus": {
+            "stringValue": "pending"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "dailyLimitVnd": {
+            "integerValue": "100000000"
+          },
+          "dateOfBirth": {
+            "timestampValue": "1992-02-11T17:00:00.000Z"
+          },
+          "searchName": {
+            "stringValue": "tran hoai binh"
+          },
+          "disabled": {
+            "booleanValue": false
+          },
+          "ekycPhotoPath": {
+            "nullValue": null
+          },
+          "ekycOriginalPhotoPath": {
+            "nullValue": null
+          },
+          "ekycReferencePhotoPath": {
+            "nullValue": null
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/users/0slVUwRosnfDby9wtTXlsn8Mu7n2",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "email": {
+            "stringValue": "kh3@vb.test"
+          },
+          "role": {
+            "stringValue": "customer"
+          },
+          "fullName": {
+            "stringValue": "Lê Ngọc Chi"
+          },
+          "phone": {
+            "stringValue": "+84900000103"
+          },
+          "address": {
+            "stringValue": "TP. Hồ Chí Minh · dữ liệu mẫu"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "ekycStatus": {
+            "stringValue": "pending"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "dailyLimitVnd": {
+            "integerValue": "1000000"
+          },
+          "dateOfBirth": {
+            "timestampValue": "1993-03-11T17:00:00.000Z"
+          },
+          "searchName": {
+            "stringValue": "le ngoc chi"
+          },
+          "disabled": {
+            "booleanValue": false
+          },
+          "ekycPhotoPath": {
+            "nullValue": null
+          },
+          "ekycOriginalPhotoPath": {
+            "nullValue": null
+          },
+          "ekycReferencePhotoPath": {
+            "nullValue": null
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/users/mD61XuT2dPPauFiienibloElv0K3",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "email": {
+            "stringValue": "kh4@vb.test"
+          },
+          "role": {
+            "stringValue": "customer"
+          },
+          "fullName": {
+            "stringValue": "Phạm Quốc Dũng"
+          },
+          "phone": {
+            "stringValue": "+84900000104"
+          },
+          "address": {
+            "stringValue": "TP. Hồ Chí Minh · dữ liệu mẫu"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "ekycStatus": {
+            "stringValue": "pending"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "dailyLimitVnd": {
+            "integerValue": "100000000"
+          },
+          "dateOfBirth": {
+            "timestampValue": "1994-04-11T17:00:00.000Z"
+          },
+          "searchName": {
+            "stringValue": "pham quoc dung"
+          },
+          "disabled": {
+            "booleanValue": false
+          },
+          "ekycPhotoPath": {
+            "nullValue": null
+          },
+          "ekycOriginalPhotoPath": {
+            "nullValue": null
+          },
+          "ekycReferencePhotoPath": {
+            "nullValue": null
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/users/jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "email": {
+            "stringValue": "kh5@vb.test"
+          },
+          "role": {
+            "stringValue": "customer"
+          },
+          "fullName": {
+            "stringValue": "Võ Thanh Hà"
+          },
+          "phone": {
+            "stringValue": "+84900000105"
+          },
+          "address": {
+            "stringValue": "TP. Hồ Chí Minh · dữ liệu mẫu"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "ekycStatus": {
+            "stringValue": "pending"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "dailyLimitVnd": {
+            "integerValue": "100000000"
+          },
+          "dateOfBirth": {
+            "timestampValue": "1995-05-11T17:00:00.000Z"
+          },
+          "searchName": {
+            "stringValue": "vo thanh ha"
+          },
+          "disabled": {
+            "booleanValue": false
+          },
+          "ekycPhotoPath": {
+            "nullValue": null
+          },
+          "ekycOriginalPhotoPath": {
+            "nullValue": null
+          },
+          "ekycReferencePhotoPath": {
+            "nullValue": null
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8100000001",
+        "fields": {
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "30000000"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "accountNumber": {
+            "stringValue": "8100000001"
+          },
+          "ownerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8200000001",
+        "fields": {
+          "type": {
+            "stringValue": "saving"
+          },
+          "balance": {
+            "integerValue": "15000000"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "interestRate": {
+            "doubleValue": 6.5
+          },
+          "accountId": {
+            "stringValue": "8200000001"
+          },
+          "accountNumber": {
+            "stringValue": "8200000001"
+          },
+          "ownerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8300000001",
+        "fields": {
+          "type": {
+            "stringValue": "mortgage"
+          },
+          "balance": {
+            "integerValue": "0"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "principal": {
+            "integerValue": "100000000"
+          },
+          "remainingBalance": {
+            "integerValue": "60000000"
+          },
+          "installmentAmount": {
+            "integerValue": "3000000"
+          },
+          "termMonths": {
+            "integerValue": "24"
+          },
+          "installmentFrequency": {
+            "stringValue": "monthly"
+          },
+          "nextDueDate": {
+            "timestampValue": "2026-12-29T04:01:18.591Z"
+          },
+          "accountId": {
+            "stringValue": "8300000001"
+          },
+          "accountNumber": {
+            "stringValue": "8300000001"
+          },
+          "ownerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8100000002",
+        "fields": {
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "12000000"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "accountNumber": {
+            "stringValue": "8100000002"
+          },
+          "ownerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8200000002",
+        "fields": {
+          "type": {
+            "stringValue": "saving"
+          },
+          "balance": {
+            "integerValue": "20000000"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "interestRate": {
+            "doubleValue": 6.5
+          },
+          "accountId": {
+            "stringValue": "8200000002"
+          },
+          "accountNumber": {
+            "stringValue": "8200000002"
+          },
+          "ownerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8100000003",
+        "fields": {
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "5000000"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "accountId": {
+            "stringValue": "8100000003"
+          },
+          "accountNumber": {
+            "stringValue": "8100000003"
+          },
+          "ownerId": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8100000004",
+        "fields": {
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "500000"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "accountId": {
+            "stringValue": "8100000004"
+          },
+          "accountNumber": {
+            "stringValue": "8100000004"
+          },
+          "ownerId": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8100000005",
+        "fields": {
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "0"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "accountId": {
+            "stringValue": "8100000005"
+          },
+          "accountNumber": {
+            "stringValue": "8100000005"
+          },
+          "ownerId": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8400000005",
+        "fields": {
+          "accountId": {
+            "stringValue": "8400000005"
+          },
+          "accountNumber": {
+            "stringValue": "8400000005"
+          },
+          "ownerId": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "0"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "frozen"
+          },
+          "defaultAccount": {
+            "booleanValue": false
+          },
+          "nickname": {
+            "stringValue": "Tài khoản đang khóa"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accounts/8500000005",
+        "fields": {
+          "accountId": {
+            "stringValue": "8500000005"
+          },
+          "accountNumber": {
+            "stringValue": "8500000005"
+          },
+          "ownerId": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "type": {
+            "stringValue": "checking"
+          },
+          "balance": {
+            "integerValue": "0"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "closed"
+          },
+          "defaultAccount": {
+            "booleanValue": false
+          },
+          "nickname": {
+            "stringValue": "Tài khoản đã đóng"
+          },
+          "createdByOfficerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/customerPhones/+84900000101",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "phone": {
+            "stringValue": "+84900000101"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "accountType": {
+            "stringValue": "checking"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/customerPhones/+84900000102",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "phone": {
+            "stringValue": "+84900000102"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "accountType": {
+            "stringValue": "checking"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/customerPhones/+84900000103",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "phone": {
+            "stringValue": "+84900000103"
+          },
+          "accountId": {
+            "stringValue": "8100000003"
+          },
+          "accountType": {
+            "stringValue": "checking"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/customerPhones/+84900000104",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "phone": {
+            "stringValue": "+84900000104"
+          },
+          "accountId": {
+            "stringValue": "8100000004"
+          },
+          "accountType": {
+            "stringValue": "checking"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/customerPhones/+84900000105",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "phone": {
+            "stringValue": "+84900000105"
+          },
+          "accountId": {
+            "stringValue": "8100000005"
+          },
+          "accountType": {
+            "stringValue": "checking"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8100000001",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "customerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "initialBalance": {
+            "integerValue": "30000000"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8200000001",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8200000001"
+          },
+          "customerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "initialBalance": {
+            "integerValue": "15000000"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8300000001",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8300000001"
+          },
+          "customerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "initialBalance": {
+            "integerValue": "0"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8100000002",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "customerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "initialBalance": {
+            "integerValue": "12000000"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8200000002",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8200000002"
+          },
+          "customerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "initialBalance": {
+            "integerValue": "20000000"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8100000003",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8100000003"
+          },
+          "customerId": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "initialBalance": {
+            "integerValue": "5000000"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8100000004",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8100000004"
+          },
+          "customerId": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "initialBalance": {
+            "integerValue": "500000"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-8100000005",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8100000005"
+          },
+          "customerId": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "initialBalance": {
+            "integerValue": "0"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "reason": {
+            "stringValue": "Initial demo balance; no real funds"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-features-v1-8400000005",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8400000005"
+          },
+          "customerId": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "initialBalance": {
+            "integerValue": "0"
+          },
+          "reason": {
+            "stringValue": "Initial account status scenario"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountAudits/seed-cloud-demo-v1-features-v1-8500000005",
+        "fields": {
+          "action": {
+            "stringValue": "account_opened"
+          },
+          "accountId": {
+            "stringValue": "8500000005"
+          },
+          "customerId": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "officerId": {
+            "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
+          },
+          "initialBalance": {
+            "integerValue": "0"
+          },
+          "reason": {
+            "stringValue": "Initial account status scenario"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/branches/cloud-demo-district7",
+        "fields": {
+          "branchId": {
+            "stringValue": "cloud-demo-district7"
+          },
+          "name": {
+            "stringValue": "VulBank Demo Quận 7"
+          },
+          "address": {
+            "stringValue": "Điểm demo gần TDTU"
+          },
+          "latitude": {
+            "doubleValue": 10.733
+          },
+          "longitude": {
+            "doubleValue": 106.699
+          },
+          "type": {
+            "stringValue": "branch"
+          },
+          "openingHours": {
+            "stringValue": "Mon–Fri 08:00–16:30"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/branches/cloud-demo-district1",
+        "fields": {
+          "branchId": {
+            "stringValue": "cloud-demo-district1"
+          },
+          "name": {
+            "stringValue": "VulBank Demo Quận 1"
+          },
+          "address": {
+            "stringValue": "Điểm demo trung tâm"
+          },
+          "latitude": {
+            "doubleValue": 10.775
+          },
+          "longitude": {
+            "doubleValue": 106.701
+          },
+          "type": {
+            "stringValue": "branch"
+          },
+          "openingHours": {
+            "stringValue": "Mon–Fri 08:00–16:30"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/branches/cloud-demo-district4",
+        "fields": {
+          "branchId": {
+            "stringValue": "cloud-demo-district4"
+          },
+          "name": {
+            "stringValue": "VulBank Demo Quận 4"
+          },
+          "address": {
+            "stringValue": "Điểm demo ven sông"
+          },
+          "latitude": {
+            "doubleValue": 10.758
+          },
+          "longitude": {
+            "doubleValue": 106.704
+          },
+          "type": {
+            "stringValue": "branch"
+          },
+          "openingHours": {
+            "stringValue": "Mon–Fri 08:00–16:30"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    }
+  ]
+}

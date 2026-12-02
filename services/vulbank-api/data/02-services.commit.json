@@ -1,0 +1,995 @@
+{
+  "writes": [
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/electricity",
+        "fields": {
+          "providers": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "EVNHCMC"
+                      },
+                      "nameVi": {
+                        "stringValue": "EVN TP.HCM · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "EVN TP.HCM · Demo"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "EVNHANOI"
+                      },
+                      "nameVi": {
+                        "stringValue": "EVN Hà Nội · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "EVN Hà Nội · Demo"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "EVNCPC"
+                      },
+                      "nameVi": {
+                        "stringValue": "EVN miền Trung · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "EVN miền Trung · Demo"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "baseAmount": {
+            "integerValue": "360000"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/water",
+        "fields": {
+          "providers": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "SAWACO"
+                      },
+                      "nameVi": {
+                        "stringValue": "SAWACO · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "SAWACO · Demo"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "HAWACOM"
+                      },
+                      "nameVi": {
+                        "stringValue": "HAWACOM · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "HAWACOM · Demo"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "DAWACO"
+                      },
+                      "nameVi": {
+                        "stringValue": "DAWACO · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "DAWACO · Demo"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "baseAmount": {
+            "integerValue": "185000"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/phone_topup",
+        "fields": {
+          "providers": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "VIETTEL"
+                      },
+                      "nameVi": {
+                        "stringValue": "Viettel · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "Viettel · Demo"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "VINAPHONE"
+                      },
+                      "nameVi": {
+                        "stringValue": "VinaPhone · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "VinaPhone · Demo"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "MOBIFONE"
+                      },
+                      "nameVi": {
+                        "stringValue": "MobiFone · Demo"
+                      },
+                      "nameEn": {
+                        "stringValue": "MobiFone · Demo"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "denominations": {
+            "arrayValue": {
+              "values": [
+                {
+                  "integerValue": "10000"
+                },
+                {
+                  "integerValue": "20000"
+                },
+                {
+                  "integerValue": "50000"
+                },
+                {
+                  "integerValue": "100000"
+                },
+                {
+                  "integerValue": "200000"
+                },
+                {
+                  "integerValue": "500000"
+                }
+              ]
+            }
+          },
+          "service": {
+            "stringValue": "phone_topup"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/flight",
+        "fields": {
+          "cities": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "SGN"
+                      },
+                      "nameVi": {
+                        "stringValue": "TP. Hồ Chí Minh"
+                      },
+                      "nameEn": {
+                        "stringValue": "TP. Hồ Chí Minh"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "HAN"
+                      },
+                      "nameVi": {
+                        "stringValue": "Hà Nội"
+                      },
+                      "nameEn": {
+                        "stringValue": "Hà Nội"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "DAD"
+                      },
+                      "nameVi": {
+                        "stringValue": "Đà Nẵng"
+                      },
+                      "nameEn": {
+                        "stringValue": "Đà Nẵng"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "cabins": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "ECONOMY"
+                      },
+                      "nameVi": {
+                        "stringValue": "Phổ thông"
+                      },
+                      "nameEn": {
+                        "stringValue": "Phổ thông"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "BUSINESS"
+                      },
+                      "nameVi": {
+                        "stringValue": "Thương gia"
+                      },
+                      "nameEn": {
+                        "stringValue": "Thương gia"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "items": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "VB101"
+                      },
+                      "nameVi": {
+                        "stringValue": "Chuyến VB101 · 09:00"
+                      },
+                      "nameEn": {
+                        "stringValue": "Flight VB101 · 09:00"
+                      },
+                      "price": {
+                        "integerValue": "1250000"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "VB102"
+                      },
+                      "nameVi": {
+                        "stringValue": "Chuyến VB102 · 14:30"
+                      },
+                      "nameEn": {
+                        "stringValue": "Flight VB102 · 14:30"
+                      },
+                      "price": {
+                        "integerValue": "1490000"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "VB103"
+                      },
+                      "nameVi": {
+                        "stringValue": "Chuyến VB103 · 19:15"
+                      },
+                      "nameEn": {
+                        "stringValue": "Flight VB103 · 19:15"
+                      },
+                      "price": {
+                        "integerValue": "1690000"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "service": {
+            "stringValue": "flight"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/movie",
+        "fields": {
+          "movies": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "MOVIE1"
+                      },
+                      "nameVi": {
+                        "stringValue": "Hành trình xanh"
+                      },
+                      "nameEn": {
+                        "stringValue": "Hành trình xanh"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "MOVIE2"
+                      },
+                      "nameVi": {
+                        "stringValue": "Ngày mai rực rỡ"
+                      },
+                      "nameEn": {
+                        "stringValue": "Ngày mai rực rỡ"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "MOVIE3"
+                      },
+                      "nameVi": {
+                        "stringValue": "Thành phố về đêm"
+                      },
+                      "nameEn": {
+                        "stringValue": "Thành phố về đêm"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "providers": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "CINEMA1"
+                      },
+                      "nameVi": {
+                        "stringValue": "Vul Cinema Quận 1"
+                      },
+                      "nameEn": {
+                        "stringValue": "Vul Cinema Quận 1"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "CINEMA2"
+                      },
+                      "nameVi": {
+                        "stringValue": "Vul Cinema Thủ Đức"
+                      },
+                      "nameEn": {
+                        "stringValue": "Vul Cinema Thủ Đức"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "CINEMA3"
+                      },
+                      "nameVi": {
+                        "stringValue": "Vul Cinema Hà Nội"
+                      },
+                      "nameEn": {
+                        "stringValue": "Vul Cinema Hà Nội"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "items": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "SHOW1400"
+                      },
+                      "nameVi": {
+                        "stringValue": "Suất 14:00"
+                      },
+                      "nameEn": {
+                        "stringValue": "14:00 show"
+                      },
+                      "price": {
+                        "integerValue": "85000"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "SHOW1730"
+                      },
+                      "nameVi": {
+                        "stringValue": "Suất 17:30"
+                      },
+                      "nameEn": {
+                        "stringValue": "17:30 show"
+                      },
+                      "price": {
+                        "integerValue": "95000"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "SHOW2000"
+                      },
+                      "nameVi": {
+                        "stringValue": "Suất 20:00"
+                      },
+                      "nameEn": {
+                        "stringValue": "20:00 show"
+                      },
+                      "price": {
+                        "integerValue": "110000"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "service": {
+            "stringValue": "movie"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/hotel",
+        "fields": {
+          "cities": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "SGN"
+                      },
+                      "nameVi": {
+                        "stringValue": "TP. Hồ Chí Minh"
+                      },
+                      "nameEn": {
+                        "stringValue": "TP. Hồ Chí Minh"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "HAN"
+                      },
+                      "nameVi": {
+                        "stringValue": "Hà Nội"
+                      },
+                      "nameEn": {
+                        "stringValue": "Hà Nội"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "DAD"
+                      },
+                      "nameVi": {
+                        "stringValue": "Đà Nẵng"
+                      },
+                      "nameEn": {
+                        "stringValue": "Đà Nẵng"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "rooms": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "STANDARD"
+                      },
+                      "nameVi": {
+                        "stringValue": "Tiêu chuẩn"
+                      },
+                      "nameEn": {
+                        "stringValue": "Tiêu chuẩn"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "DELUXE"
+                      },
+                      "nameVi": {
+                        "stringValue": "Cao cấp"
+                      },
+                      "nameEn": {
+                        "stringValue": "Cao cấp"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "items": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "HOTEL1"
+                      },
+                      "nameVi": {
+                        "stringValue": "Vul Garden Hotel"
+                      },
+                      "nameEn": {
+                        "stringValue": "Vul Garden Hotel"
+                      },
+                      "price": {
+                        "integerValue": "650000"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "HOTEL2"
+                      },
+                      "nameVi": {
+                        "stringValue": "Vul Riverside Hotel"
+                      },
+                      "nameEn": {
+                        "stringValue": "Vul Riverside Hotel"
+                      },
+                      "price": {
+                        "integerValue": "850000"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "HOTEL3"
+                      },
+                      "nameVi": {
+                        "stringValue": "Vul City Hotel"
+                      },
+                      "nameEn": {
+                        "stringValue": "Vul City Hotel"
+                      },
+                      "price": {
+                        "integerValue": "1100000"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "service": {
+            "stringValue": "hotel"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceCatalog/ecommerce",
+        "fields": {
+          "categories": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "DAILY"
+                      },
+                      "nameVi": {
+                        "stringValue": "Đời sống"
+                      },
+                      "nameEn": {
+                        "stringValue": "Đời sống"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "TECH"
+                      },
+                      "nameVi": {
+                        "stringValue": "Công nghệ"
+                      },
+                      "nameEn": {
+                        "stringValue": "Công nghệ"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "GIFT"
+                      },
+                      "nameVi": {
+                        "stringValue": "Quà tặng"
+                      },
+                      "nameEn": {
+                        "stringValue": "Quà tặng"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "items": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "PRODUCT1"
+                      },
+                      "nameVi": {
+                        "stringValue": "Túi vải VulBank"
+                      },
+                      "nameEn": {
+                        "stringValue": "VulBank tote bag"
+                      },
+                      "price": {
+                        "integerValue": "249000"
+                      },
+                      "remaining": {
+                        "integerValue": "100"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "PRODUCT2"
+                      },
+                      "nameVi": {
+                        "stringValue": "Bình nước VulBank"
+                      },
+                      "nameEn": {
+                        "stringValue": "VulBank water bottle"
+                      },
+                      "price": {
+                        "integerValue": "149000"
+                      },
+                      "remaining": {
+                        "integerValue": "100"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "id": {
+                        "stringValue": "PRODUCT3"
+                      },
+                      "nameVi": {
+                        "stringValue": "Bộ quà tặng VulBank"
+                      },
+                      "nameEn": {
+                        "stringValue": "VulBank gift set"
+                      },
+                      "price": {
+                        "integerValue": "399000"
+                      },
+                      "remaining": {
+                        "integerValue": "100"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "service": {
+            "stringValue": "ecommerce"
+          },
+          "version": {
+            "integerValue": "1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "active": {
+            "booleanValue": true
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/demoBankRecipients/MB_9704220001",
+        "fields": {
+          "id": {
+            "stringValue": "MB"
+          },
+          "name": {
+            "stringValue": "MB Bank · Demo"
+          },
+          "accountNumber": {
+            "stringValue": "9704220001"
+          },
+          "recipientName": {
+            "stringValue": "NGUYEN VAN DEMO"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "balance": {
+            "integerValue": "0"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/demoBankRecipients/VCB_9704360002",
+        "fields": {
+          "id": {
+            "stringValue": "VCB"
+          },
+          "name": {
+            "stringValue": "Vietcombank · Demo"
+          },
+          "accountNumber": {
+            "stringValue": "9704360002"
+          },
+          "recipientName": {
+            "stringValue": "TRAN THI DEMO"
+          },
+          "status": {
+            "stringValue": "active"
+          },
+          "balance": {
+            "integerValue": "0"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/demoSettings/partners-v1",
+        "fields": {
+          "initializedAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    }
+  ]
+}

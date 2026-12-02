@@ -1,0 +1,1661 @@
+{
+  "writes": [
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO01E"
+          },
+          "customerName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "amount": {
+            "integerValue": "370000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/38ab46dfb797563708afb9d110201c5229ef0682668dcbe62f12fb2fc3d288af",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID01E"
+          },
+          "customerName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "amount": {
+            "integerValue": "370000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/31bf88273993d4803d2c4916c0b7ba2f1092fec90d7ce16ba8930ff6d433e7e2",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO01W"
+          },
+          "customerName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "amount": {
+            "integerValue": "190000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/4d33c9eb2b4ea715837b560eb9a5fcbee15a2520e086439e6a684335eb347c0d",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID01W"
+          },
+          "customerName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "amount": {
+            "integerValue": "190000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/27fbd1700c3374b924d28fb1138b9379615e755197debd8b4c9ba741fe334a38",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO02E"
+          },
+          "customerName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/06342d779093a9664d076d2575148558e8283b5f71287481073069af854ead5c",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID02E"
+          },
+          "customerName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/952edb616277cf573f0d61afa3b92659ad04106c34b7a579788d210fbb88994f",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO02W"
+          },
+          "customerName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "amount": {
+            "integerValue": "195000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/0bf0998fdc775333f8fe8ab0a95716e391eb28df3b03e10246b1af2a5a58b9e5",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID02W"
+          },
+          "customerName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "amount": {
+            "integerValue": "195000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/4e48043fbf17a20d7069ba8741e460bf0f0c1df8316409d836bca63e5ccce4c8",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO03E"
+          },
+          "customerName": {
+            "stringValue": "Lê Ngọc Chi"
+          },
+          "amount": {
+            "integerValue": "390000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/8af8a6c865121ff5b256e6efd0ab4736dca117528354bf7b4cc79dc5a94b2e05",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID03E"
+          },
+          "customerName": {
+            "stringValue": "Lê Ngọc Chi"
+          },
+          "amount": {
+            "integerValue": "390000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/edd4a99a3bd679bfd0f8218a24e669badd6c857f1b83dc1c966131270eeeb91c",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO03W"
+          },
+          "customerName": {
+            "stringValue": "Lê Ngọc Chi"
+          },
+          "amount": {
+            "integerValue": "200000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/7fa24b902453930a8b76ac07beb940068d6632cc4ac9795a84a429d93c14b19a",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID03W"
+          },
+          "customerName": {
+            "stringValue": "Lê Ngọc Chi"
+          },
+          "amount": {
+            "integerValue": "200000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/682a26042a835816e5fbb61ad1beca7e33d8c059d06825a872f1af1efb8678e2",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO04E"
+          },
+          "customerName": {
+            "stringValue": "Phạm Quốc Dũng"
+          },
+          "amount": {
+            "integerValue": "400000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/0b4fb8b284758dae16ebff3d742bafef2e5f214eb8509499072f46271d58da58",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID04E"
+          },
+          "customerName": {
+            "stringValue": "Phạm Quốc Dũng"
+          },
+          "amount": {
+            "integerValue": "400000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/9a2298ffddd77c986ba6b504e9782530b0d12b980f0f1134b67a1645b95b64f1",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO04W"
+          },
+          "customerName": {
+            "stringValue": "Phạm Quốc Dũng"
+          },
+          "amount": {
+            "integerValue": "205000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/f2467702984ca09348306ba6b935e909875502983d8981bca2360af9729c1c51",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID04W"
+          },
+          "customerName": {
+            "stringValue": "Phạm Quốc Dũng"
+          },
+          "amount": {
+            "integerValue": "205000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/1453e66edcc379d75048ccaa64ded0718cd0f81abc7471e086e93e2b048b07d5",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO05E"
+          },
+          "customerName": {
+            "stringValue": "Võ Thanh Hà"
+          },
+          "amount": {
+            "integerValue": "410000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/76d4ad25e6c0ab1e725df3c83c6956b6ec0769e66cfdcb22c2946a3f671a77a2",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID05E"
+          },
+          "customerName": {
+            "stringValue": "Võ Thanh Hà"
+          },
+          "amount": {
+            "integerValue": "410000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/9fbd0f490bd26e4b0b22dcbe7ca899481ea991a3ea113749c03eee6c8acc1c43",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO05W"
+          },
+          "customerName": {
+            "stringValue": "Võ Thanh Hà"
+          },
+          "amount": {
+            "integerValue": "210000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "unpaid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/ed9b3af68d25c723a9e771ef50e10cfe594b1e941ce758c939fc750393d52731",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "service": {
+            "stringValue": "water"
+          },
+          "providerId": {
+            "stringValue": "SAWACO"
+          },
+          "customerCode": {
+            "stringValue": "VBPAID05W"
+          },
+          "customerName": {
+            "stringValue": "Võ Thanh Hà"
+          },
+          "amount": {
+            "integerValue": "210000"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "dueAt": {
+            "timestampValue": "2026-12-06T04:01:18.587Z"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-29T04:00:18.587Z"
+          },
+          "settlementSource": {
+            "stringValue": "demo_provider_prior_payment"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/4fdf4a90ba100b6cdb48d933f231e91dcd6be2fd83014814d3c99c511f309e72",
+        "fields": {
+          "service": {
+            "stringValue": "ecommerce"
+          },
+          "itemId": {
+            "stringValue": "PRODUCT1"
+          },
+          "sold": {
+            "integerValue": "0"
+          },
+          "capacity": {
+            "integerValue": "100"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/86a517625150401a89e315a3444f2f926b850ae7a04d4da83ad0ecb82df3633a",
+        "fields": {
+          "service": {
+            "stringValue": "ecommerce"
+          },
+          "itemId": {
+            "stringValue": "PRODUCT2"
+          },
+          "sold": {
+            "integerValue": "98"
+          },
+          "capacity": {
+            "integerValue": "100"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/b9c9e91cc8bd89aea96c35c5389ddf0d3cffa03b971c7a286af1b5e6471189e6",
+        "fields": {
+          "service": {
+            "stringValue": "ecommerce"
+          },
+          "itemId": {
+            "stringValue": "PRODUCT3"
+          },
+          "sold": {
+            "integerValue": "100"
+          },
+          "capacity": {
+            "integerValue": "100"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/dda4ba467b2b9c616b7a4a051c215c908987e1a99850b3ea17a0b3e1f38271d9",
+        "fields": {
+          "service": {
+            "stringValue": "movie"
+          },
+          "itemId": {
+            "stringValue": "SHOW1730"
+          },
+          "sold": {
+            "integerValue": "2"
+          },
+          "capacity": {
+            "integerValue": "12"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "A1"
+                },
+                {
+                  "stringValue": "A2"
+                }
+              ]
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/e2a5386349ee043d27714400505553f1833473835a268f0f0f9ab62f46a22680",
+        "fields": {
+          "service": {
+            "stringValue": "flight"
+          },
+          "itemId": {
+            "stringValue": "VB101"
+          },
+          "sold": {
+            "integerValue": "49"
+          },
+          "capacity": {
+            "integerValue": "50"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/b28ed19ccad8aeb7afba221d8b95d4068d2343caf1120b5cdbc8486eb6834208",
+        "fields": {
+          "service": {
+            "stringValue": "flight"
+          },
+          "itemId": {
+            "stringValue": "VB102"
+          },
+          "sold": {
+            "integerValue": "50"
+          },
+          "capacity": {
+            "integerValue": "50"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/0a7a42067af7834452f13b15930d468179f37135e023a9889c5d9bee342850c6",
+        "fields": {
+          "service": {
+            "stringValue": "hotel"
+          },
+          "itemId": {
+            "stringValue": "HOTEL1"
+          },
+          "sold": {
+            "integerValue": "9"
+          },
+          "capacity": {
+            "integerValue": "10"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/395f2b68b4c5996647f785be5c8fa1063144c0de9addce513d6967eb8bdfaa93",
+        "fields": {
+          "service": {
+            "stringValue": "hotel"
+          },
+          "itemId": {
+            "stringValue": "HOTEL1"
+          },
+          "sold": {
+            "integerValue": "9"
+          },
+          "capacity": {
+            "integerValue": "10"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bookingInventory/df93a5e92e768a6be1582b176b7655811e7f0a9c7e20f11f3c56f624b2d54fe7",
+        "fields": {
+          "service": {
+            "stringValue": "hotel"
+          },
+          "itemId": {
+            "stringValue": "HOTEL2"
+          },
+          "sold": {
+            "integerValue": "10"
+          },
+          "capacity": {
+            "integerValue": "10"
+          },
+          "seats": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "source": {
+            "stringValue": "demo_provider_existing_bookings"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/f58e325b69924bc186f04a650e199cf9a69825cb89cda7cb309629007fd077c3",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "kind": {
+            "stringValue": "profile_ready"
+          },
+          "reason": {
+            "stringValue": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ."
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/a77d3ddecbbe52b1d9b44ca3f8164a90f6bfc003a4b136e7948135942cfd353f",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "kind": {
+            "stringValue": "profile_ready"
+          },
+          "reason": {
+            "stringValue": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ."
+          },
+          "read": {
+            "booleanValue": true
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/ac8167fccfa2c6f22d7faf4783c7223c9d2aed535a580b23df33e47e4cdc454c",
+        "fields": {
+          "uid": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "kind": {
+            "stringValue": "profile_ready"
+          },
+          "reason": {
+            "stringValue": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ."
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "accountId": {
+            "stringValue": "8100000003"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/d184dcd89611bc5f67a9106c43c5ea9197e79a530f77a4676f01cb05e3ce44e4",
+        "fields": {
+          "uid": {
+            "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
+          },
+          "kind": {
+            "stringValue": "profile_ready"
+          },
+          "reason": {
+            "stringValue": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ."
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "accountId": {
+            "stringValue": "8100000004"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/93c226c7dd9303805b05d0b94aef040ac814497ac80ccce80a1e41a2c0084a4a",
+        "fields": {
+          "uid": {
+            "stringValue": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2"
+          },
+          "kind": {
+            "stringValue": "profile_ready"
+          },
+          "reason": {
+            "stringValue": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ."
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "accountId": {
+            "stringValue": "8100000005"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/editRequests/seed-cloud-demo-v1-features-v1-phone-2",
+        "fields": {
+          "customerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "fieldsRequested": {
+            "mapValue": {
+              "fields": {
+                "phone": {
+                  "stringValue": "+84900000202"
+                }
+              }
+            }
+          },
+          "status": {
+            "stringValue": "open"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/editRequests/seed-cloud-demo-v1-features-v1-phone-3",
+        "fields": {
+          "customerId": {
+            "stringValue": "0slVUwRosnfDby9wtTXlsn8Mu7n2"
+          },
+          "fieldsRequested": {
+            "mapValue": {
+              "fields": {
+                "phone": {
+                  "stringValue": "+84900000203"
+                }
+              }
+            }
+          },
+          "status": {
+            "stringValue": "open"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-29T04:01:18.587Z"
+          },
+          "seedId": {
+            "stringValue": "cloud-demo-v1"
+          },
+          "scenarioId": {
+            "stringValue": "cloud-demo-v1-features-v1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    }
+  ]
+}

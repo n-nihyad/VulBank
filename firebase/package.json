@@ -1,0 +1,12 @@
+{
+  "name": "vulbank-firebase",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:rules": "firebase emulators:exec --project demo-vulbank --only auth,firestore \"node ../services/vulbank-api/scripts/verify-firestore-rules.cjs\"",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project vulbank"
+  },
+  "devDependencies": {
+    "firebase-tools": "15.37.0"
+  }
+}

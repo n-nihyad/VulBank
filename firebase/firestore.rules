@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ["customer", "officer"]
+        && (!get(/databases/$(database)/documents/users/$(request.auth.uid)).data.keys().hasAny(["disabled"])
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.disabled != true)
+        && (!get(/databases/$(database)/documents/users/$(request.auth.uid)).data.keys().hasAny(["sessionRevokedAtSeconds"])
+          || request.auth.token.auth_time > get(/databases/$(database)/documents/users/$(request.auth.uid)).data.sessionRevokedAtSeconds);
+    }
+
+    function isOfficer() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "officer";
+    }
+
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid
+          && !exists(/databases/$(database)/documents/users/$(uid))
+        || signedIn() && (request.auth.uid == uid || isOfficer());
+      allow create, delete: if false;
+      // Profile updates go through the API so derived search fields stay consistent.
+      allow update: if false;
+    }
+
+    match /accounts/{accountId} {
+      allow read: if signedIn()
+        && (resource.data.ownerId == request.auth.uid || isOfficer());
+      allow create, delete: if false;
+      allow update: if false;
+    }
+
+    match /transactions/{transactionId} {
+      allow get: if signedIn() && (isOfficer()
+        || resource.data.initiatedByUserId == request.auth.uid || resource.data.sourceOwnerId == request.auth.uid);
+      // Staff still use count() and paginated list queries.
+      allow list: if isOfficer();
+      allow write: if false;
+    }
+
+    match /accountEntries/{entryId} {
+      allow get: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow list: if signedIn() && resource.data.ownerId == request.auth.uid && request.query.limit <= 50;
+      allow write: if false;
+    }
+
+    match /branches/{branchId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /bills/{billId} {
+      allow read: if signedIn() && (resource.data.customerId == request.auth.uid || isOfficer());
+      allow write: if false;
+    }
+
+    match /chatSessions/{sessionId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow write: if false;
+
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && get(/databases/$(database)/documents/chatSessions/$(sessionId)).data.userId
+            == request.auth.uid;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // Authorization challenges, PINs, biometric keys and reset grants are backend-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

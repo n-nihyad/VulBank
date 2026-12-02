@@ -1,0 +1,29 @@
+{
+  "name": "vulbank-backend",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "build": "node scripts/build.cjs",
+    "test": "node --test",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "migrate:account-data": "node --env-file-if-exists=.env scripts/migrate-account-data.cjs",
+    "preflight": "node --env-file-if-exists=.env scripts/preflight.cjs",
+    "start": "node --env-file-if-exists=.env src/index.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.0",
+    "express": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.27.0"
+  },
+  "files": ["src"],
+  "description": "Express API for VulBank",
+  "type": "commonjs"
+}

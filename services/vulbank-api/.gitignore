@@ -1,0 +1,35 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Local caches and deployment metadata
+.firebase/
+.cache/
+.npm/
+.tmp/
+.eslintcache
+*.log
+*.log.*
+
+# Local environment and secrets; keep configuration templates
+.env
+.env.*
+!.env.example
+.secret*
+*service-account*.json
+*firebase-adminsdk*.json
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
