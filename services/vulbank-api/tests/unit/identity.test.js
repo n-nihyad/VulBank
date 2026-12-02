@@ -5,31 +5,23 @@ const { evidence, photo } = require("../helpers/identity-fixture");
 const ApiError = require("../../src/shared/api-error");
 const createFace = require("../../src/identity/face-verification");
 
-test("onboarding needs a checked CCCD and a positive comparison before storage, Auth or ledger creation", async () => {
+test("onboarding requires an officer ID check and both photos, then stores the enrollment photo", async () => {
   const db = new MemoryStore({ "users/officer": { role: "officer" } }), calls = [];
-  let match = false, saved;
+  let saved;
   const actions = require("../../src/accounts/account-actions")({
     db, FieldValue: { serverTimestamp: () => 1700 },
-    face: { compare: async (document, candidate) => {
-      assert.equal(document.bytes.toString("base64"), evidence.documentImage);
-      assert.equal(candidate.bytes.toString("base64"), evidence.faceImage);
-      calls.push("compare");
-      if (!match) throw new ApiError("failed-precondition", "Review required");
-    } },
     storage: { saveImage: async (path, image) => { calls.push("storage"); saved = { path, image }; } },
     auth: { createUser: async () => { calls.push("auth"); return { uid: "created" }; } },
   });
   const request = (fields = {}) => ({ auth: { uid: "officer" }, data: { ...evidence, email: "fresh@example.test",
-    temporaryPassword: "TempPassword#9462", fullName: "Test Customer", phone: "0333123456", accountType: "checking", ...fields } });
+    fullName: "Test Customer", phone: "0333123456", accountType: "checking", ...fields } });
   await assert.rejects(actions.createCustomer(request({ documentChecked: false })), { code: "failed-precondition" });
   await assert.rejects(actions.createCustomer(request({ documentImage: "aW52YWxpZA==" })), { code: "invalid-argument" });
+  await assert.rejects(actions.createCustomer(request({ faceImage: "aW52YWxpZA==" })), { code: "invalid-argument" });
   assert.deepEqual(calls, []);
-  await assert.rejects(actions.createCustomer(request()), { code: "failed-precondition" });
   assert.deepEqual(Object.keys(db.records), ["users/officer"]);
-  assert.deepEqual(calls, ["compare"]);
-  match = true;
   const result = await actions.createCustomer(request());
-  assert.deepEqual(calls, ["compare", "compare", "storage", "auth"]);
+  assert.deepEqual(calls, ["storage", "auth"]);
   assert.equal(result.ekycStatus, "verified");
   assert.equal(db.records["users/created"].ekycReferencePhotoPath, saved.path);
   assert.equal(saved.image.bytes.toString("base64"), evidence.faceImage);

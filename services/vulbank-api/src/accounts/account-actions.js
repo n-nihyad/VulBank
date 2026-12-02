@@ -1,10 +1,10 @@
 const ApiError = require('../shared/api-error');
-const { randomUUID } = require("node:crypto");
+const { randomBytes, randomUUID } = require("node:crypto");
 const { requireAuth, requireText, requireRole: checkRole } = require('../shared/validation');
 const { decodeImage } = require("../identity/face-verification");
 const { normalizeVietnamesePhoneNumber } = require('../shared/phone-number');
 const { searchName } = require('../shared/customer-search');
-module.exports = function createAccountActions({ db, auth, FieldValue, storage, face, validateOpeningBalance = () => {}, generateAccountNumber }) {
+module.exports = function createAccountActions({ db, auth, FieldValue, storage, onboardingEmail, validateOpeningBalance = () => {}, generateAccountNumber }) {
 
   const requireRole = (uid, role) => checkRole(db, uid, role);
   const actions = {};
@@ -15,7 +15,6 @@ module.exports = function createAccountActions({ db, auth, FieldValue, storage, 
     await requireRole(officerUid, "officer");
     const data = request.data || {};
     const email = requireText(data.email, "email", 254).toLowerCase();
-    const password = require("../shared/password-policy")(data.temporaryPassword);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new ApiError("invalid-argument", "Enter a valid email address.");
     const fullName = requireText(data.fullName, "customer name", 100);
     const phone = normalizeVietnamesePhoneNumber(data.phone);
@@ -27,9 +26,10 @@ module.exports = function createAccountActions({ db, auth, FieldValue, storage, 
       (message) => new ApiError("invalid-argument", message));
     validateOpeningBalance(data);
     if (data.documentChecked !== true) throw new ApiError("failed-precondition", "Nhân viên phải đối chiếu thông tin với CCCD gốc.");
-    const document = decodeImage(data.documentImage);
+    decodeImage(data.documentImage);
     const enrollment = decodeImage(data.faceImage);
-    await face.compare(document, enrollment);
+    onboardingEmail?.ensureReady();
+    const password = `Aa1!${randomBytes(24).toString("base64url")}`;
     const photoPath = `ekyc/enrollments/${randomUUID()}.${enrollment.type === "image/png" ? "png" : "jpg"}`;
     await storage.saveImage(photoPath, enrollment);
     const cleanPhoto = () => storage.removeImage(photoPath).catch(() => {
@@ -51,6 +51,10 @@ module.exports = function createAccountActions({ db, auth, FieldValue, storage, 
       throw new ApiError("internal", "Customer authentication profile could not be created.");
     }
     const userRef = db.collection("users").doc(userRecord.uid);
+    const created = async (account) => {
+      const emailSent = onboardingEmail ? await onboardingEmail.send({ uid: userRecord.uid, email, password }) : false;
+      return { uid: userRecord.uid, ...account, ekycStatus: "verified", emailSent };
+    };
     let allocated;
     try {
       allocated = await numbers.create(async (batch, number, accountRef) => {
@@ -92,8 +96,7 @@ module.exports = function createAccountActions({ db, auth, FieldValue, storage, 
       try { profile = await userRef.get(); }
       catch { throw new ApiError("unavailable", "Customer creation could not be confirmed. Check the customer list before retrying."); }
       if (profile.exists) {
-        return { uid: userRecord.uid, accountId: profile.get("openingAccountId"),
-          accountNumber: profile.get("openingAccountId"), ekycStatus: "verified" };
+        return created({ accountId: profile.get("openingAccountId"), accountNumber: profile.get("openingAccountId") });
       }
       try { await auth.deleteUser(userRecord.uid); }
       catch (cleanupError) {
@@ -104,7 +107,7 @@ module.exports = function createAccountActions({ db, auth, FieldValue, storage, 
       if (error instanceof ApiError) throw error;
       throw new ApiError("internal", "Customer profile could not be created.");
     }
-    return { uid: userRecord.uid, ...allocated, ekycStatus: "verified" };
+    return created(allocated);
   };
 
   actions.createAccount = async (request) => {

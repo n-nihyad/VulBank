@@ -76,6 +76,28 @@ module.exports = function customerSettings({ db, auth, FieldValue, Timestamp, no
       await db.collection("users").doc(uid).update(updates);
       return { updated: true };
     },
+    async updateOfficerProfile(request) {
+      const uid = requireAuth(request), data = request.data;
+      await requireRole(db, uid, "officer");
+      const fields = Object.keys(data);
+      if (!fields.length || fields.some((field) => !["phone", "address"].includes(field))) {
+        throw new ApiError("invalid-argument", "Only phone and address can be updated here.");
+      }
+      const updates = { updatedAt: stamp() };
+      if (Object.hasOwn(data, "phone")) {
+        const phone = normalizeVietnamesePhoneNumber(data.phone);
+        if (!phone) throw new ApiError("invalid-argument", "Enter a valid Vietnamese mobile number.");
+        updates.phone = phone;
+      }
+      if (Object.hasOwn(data, "address")) {
+        if (typeof data.address !== "string" || data.address.length > 200) {
+          throw new ApiError("invalid-argument", "Invalid address.");
+        }
+        updates.address = data.address.trim();
+      }
+      await db.collection("users").doc(uid).update(updates);
+      return { updated: true };
+    },
     async updateDailyLimit(request) {
       const uid = await customer(request, true), amount = request.data.amount;
       if (!Number.isSafeInteger(amount) || amount < 1000 || amount > 100000000) throw new ApiError("invalid-argument", "Daily limit must be 1,000–100,000,000 VND.");

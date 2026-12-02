@@ -58,7 +58,10 @@ function createBankingApp({ env, db, auth, storage, trustProxy, verifyAppCheck }
     ...systemOtp.actions,
     registerBiometricLogin: deviceLogin.register,
     changeCustomerPhone: require("./accounts/change-phone")({ db, auth, face, FieldValue }),
-    ...require("./accounts/account-actions")({ db, auth, FieldValue, storage, face,
+    ...require("./accounts/account-actions")({ db, auth, FieldValue, storage,
+      onboardingEmail: require("./accounts/onboarding-email")({
+        apiKey: env.RESEND_API_KEY, from: env.ONBOARDING_EMAIL_FROM,
+      }),
       validateOpeningBalance: require("./transactions/production-policy").requireFundedOpeningBalance }),
     ...notifications.actions, ...services.actions, ...operations.actions,
     postCashDeposit: cash.postCashDeposit, getCashRequests: cash.getCashRequests, cancelCashRequest: cash.cancelCashRequest,
