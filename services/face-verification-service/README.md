@@ -1,96 +1,45 @@
 # Face Verification Service
 
-Python/FastAPI service called by the VulBank Express API. During onboarding, it detects and aligns the portrait on the front of the CCCD and compares the resulting embedding with the counter photo. For later operations, Express supplies the enrolled counter photo as the reference. Express owns authorization, account creation and settlement.
-
-## Architecture
-
-- `app/api.py`: multipart REST API, API key authentication, and per-image byte limits.
-- `app/verification.py`: cosine similarity and configurable decision bands.
-- `app/face_processing.py`: JPEG/PNG validation, OpenCV quality checks, and InsightFace embeddings.
-- `app/config.py`: environment-based settings and threshold validation.
-
-The service computes embeddings in memory and keeps no persistent image or embedding store. FastAPI may spool multipart uploads to temporary files and closes them at the end of the request. Keep request-body logging and capture disabled.
-
-## Requirements and running locally
-
-Use Python 3.11 or the Docker image below. Building InsightFace directly on Windows requires Microsoft C++ Build Tools. Install dependencies from this directory:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-Copy-Item .env.example .env
-# Replace FACE_API_KEY with a unique random secret of at least 32 characters.
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-Set `FACE_MATCH_THRESHOLD` and `FACE_REVIEW_THRESHOLD` for your model, deployment, and validation data before startup. The service refuses to start when either is missing or when the review threshold is not lower than the match threshold. Thresholds should be calibrated on representative, consented data; they are not universal biometric guarantees. On first startup, InsightFace may download the configured model to its runtime model cache. Allow outbound access for this or pre-provision the model cache in a controlled deployment.
+FastAPI verifies an active camera challenge and compares the best frontal frame from that capture with the enrolled eKYC photo. Express issues and consumes challenges in Firestore, loads the private reference from Supabase and authorizes the banking action. Android uses CameraX to capture the evidence.
 
 ## API
 
-Interactive API documentation: `http://localhost:8000/docs`  
-OpenAPI schema: `http://localhost:8000/openapi.json`
+`POST /v1/verify-live` is an Express-to-FastAPI endpoint authenticated with `X-Service-API-Key`. Send multipart form data with a Content-Length header and these fields.
 
-### `POST /v1/verify`
+| Field | Value |
+| --- | --- |
+| `reference_image` | One JPEG or PNG loaded from the registered eKYC reference |
+| `challenge` | JSON with three server-selected `actions` and a `times` array of elapsed milliseconds |
+| `frames` | Repeated JPEG fields in the corresponding order, at most 46 frames, 64 KiB per frame, 2 MiB total and 512 pixels on the longest side |
 
-Send a JPEG or PNG for each of the two multipart fields. The reference is either the front of a CCCD with one visible portrait or the enrolled counter photo. The candidate is a fresh capture.
+Actions are `turn_left`, `turn_right`, `nod_down` and `look_up`. Each of the three 3,600 ms steps begins with a forward-facing interval at 0–1,050 ms. The action is held in the 1,050–2,700 ms interval, then the user returns to center. The last 600 ms are checked for the return to center. CameraX samples about four times per second over the 10,800 ms session.
 
-```powershell
-curl.exe -X POST http://localhost:8000/v1/verify `
-  -H "X-Service-API-Key: your-service-secret" `
-  -F "reference_image=@reference.jpg;type=image/jpeg" `
-  -F "candidate_image=@candidate.jpg;type=image/jpeg"
-```
+The service requires one continuous face across the sequence, evaluates presentation attack signals with the ONNX classifier and checks the movement against the server challenge. It compares a sharp, frontal frame from the sequence with the reference. The reply is only `{"verified":true}` or `{"verified":false}`. Invalid uploads and temporary service failures use HTTP error status codes. `GET /health` returns `{"status":"ok"}` once both models are initialized.
 
-Example response:
+Express allows three issued attempts per banking session and consumes each valid submission atomically. A byte fingerprint catches exact capture reuse even if frame timestamps or order were changed. Firestore TTL removes expired fingerprints and phone-change verification sessions. Camera frames, face embeddings and classifier scores are not retained. Keep request-body logging disabled.
 
-```json
-{
-  "decision": "MATCH",
-  "similarity": 0.82,
-  "reasons": ["similarity_above_match_threshold"],
-  "reference_face_count": 1,
-  "candidate_face_count": 1,
-  "match_threshold": 0.8,
-  "review_threshold": 0.5
-}
-```
+## Docker and Render
 
-`MATCH` means the similarity reached the configured match threshold. `NO_MATCH` means it fell below the review threshold. `REVIEW_REQUIRED` covers scores in between and images whose quality or face count prevents a reliable comparison. In the latter case, `similarity` is `null`. Invalid or unsupported image bytes return HTTP 422. An image over the configured byte limit returns HTTP 413. A missing or invalid service API key returns HTTP 401.
-
-The endpoint only produces a comparison result. Callers must make their own authorization and human-review decisions; this service does not approve transactions, establish liveness, or verify a person's identity by itself.
-
-### `GET /health`
-
-Returns `{"status":"ok"}` after successful application startup and model initialization.
-
-## Express integration
-
-Set `FACE_VERIFICATION_URL` in the Express environment to the service base URL, without `/v1/verify`, and set `FACE_SERVICE_API_KEY` to the same value as `FACE_API_KEY` here. For local development on the same machine, Express accepts `http://127.0.0.1:8000`. Use HTTPS when the services run on separate hosts. The Express deployment preflight requires HTTPS. Express accepts the comparison only when the response is `MATCH` and reports exactly one face in each image.
-
-## Configuration
-
-See [.env.example](.env.example). All settings use the `FACE_` prefix. `FACE_API_KEY` is a required secret of at least 32 characters and is checked in constant time on the verification route. Image byte/pixel limits and basic blur, brightness, and minimum-resolution checks are configurable. The match and review thresholds are mandatory: set them in the environment or `.env`; there are deliberately no code defaults.
-
-## Docker
-
-The image downloads `buffalo_sc` during the build. On the Render Face Service, set `FACE_MODEL_NAME=buffalo_sc` or remove an existing model override so the container uses the packaged model. Set `PORT=8000` and use `/health` to confirm startup. The container uses one worker and processes one verification at a time. The default decoded-image limit is 4,000,000 pixels per image.
+The Docker build packs InsightFace `buffalo_sc` and the [Open Model Zoo anti-spoof-mn3 model](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/public/anti-spoof-mn3). The anti-spoof weights are 12.3 MB and are checksum-pinned. All inference uses ONNX Runtime on CPU, with one thread per session, one Uvicorn worker and one active verification request.
 
 ```powershell
-docker build -t face-verification-service .
-docker run --rm -p 127.0.0.1:8000:8000 --env-file .env face-verification-service
+Copy-Item .env.example .env
+docker build -t vulbank-face-verification .
+docker run --rm -p 127.0.0.1:8000:8000 --memory 512m --memory-swap 512m --cpus 0.1 --env-file .env vulbank-face-verification
 ```
 
-Create and configure `.env` from `.env.example` before running the container. Check startup from another terminal with `curl.exe http://127.0.0.1:8000/health`.
+Set a unique API key and tune the thresholds in `.env` before running the container. On Render set `PORT=8000` and `FACE_MODEL_NAME=buffalo_sc`, and use `/health` as the health check. Configure `FACE_VERIFICATION_URL` in Express with the service base URL and `FACE_SERVICE_API_KEY` with the same secret as `FACE_API_KEY`. Use HTTPS across hosts.
 
-Recalibrate the match and review thresholds for the selected model with representative images before using it for banking decisions. To package another supported model, pass `--build-arg MODEL_PACK=<name>` and use a host with sufficient memory. Keep the build model and runtime model settings aligned.
+The Express request waits up to 55 seconds. Render Free spin-up can exceed that limit. A timed-out attempt counts toward the session budget and the user can request a fresh challenge.
 
-Local smoke test of the packaged image used a 512 MiB container with swap and external networking disabled. The health check and three identical-sample comparisons passed. Peak process RSS was approximately 278 MiB and Docker reported no OOM kill.
+With the same Docker base and Python dependencies, the local image size reported by Docker increased from 2.084 GB to 2.108 GB. At 0.1 CPU and 512 MiB RAM with swap disabled, three requests with 43 frames of a static sample were rejected in 15–19 seconds each. Peak process RSS was 262 MiB and the container reported zero OOM events. A local container restart took about 30 seconds to answer `/health`. These measurements cover static-evidence rejection under the local resource limit.
 
-## Tests
+## Local development and validation
 
-Tests use a fake detector and do not download or load InsightFace weights:
+For Python 3.11 outside Docker, install `requirements-dev.txt`, download the ONNX model to `models/anti-spoof-mn3.onnx` or set `FACE_SPOOF_MODEL_PATH` to its local path, and start `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`. The model URL and SHA-256 are in the Dockerfile. InsightFace uses its local model cache and may download the selected model if it has not been provisioned.
 
 ```powershell
-python -m pytest
+python -m pytest -q
 ```
+
+The tests use simulated motion, identities and classifier decisions. Validate the matching, continuity and spoof thresholds on consented captures from target phones, under different lighting conditions and with printed photos, displays and replayed video before production use. Standard RGB camera evidence and this classifier offer limited protection against sophisticated replay or injected video. Check model and training-data licensing before commercial use.

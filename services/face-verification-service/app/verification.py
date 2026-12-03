@@ -4,7 +4,7 @@ from enum import Enum
 import numpy as np
 
 from app.config import Settings
-from app.face_processing import FaceProcessor
+from app.face_processing import FaceExtraction, FaceProcessor
 
 
 class Decision(str, Enum):
@@ -33,8 +33,12 @@ class FaceVerifier:
         self._processor.initialize()
 
     def verify(self, reference_image: bytes, candidate_image: bytes) -> VerificationResult:
-        reference = self._processor.extract(reference_image)
-        candidate = self._processor.extract(candidate_image)
+        return self.compare(self._processor.extract(reference_image), self._processor.extract(candidate_image))
+
+    def verify_live(self, reference_image: bytes, candidate: FaceExtraction) -> bool:
+        return self.compare(self._processor.extract(reference_image), candidate).decision == Decision.MATCH
+
+    def compare(self, reference: FaceExtraction, candidate: FaceExtraction) -> VerificationResult:
         reasons = []
 
         if reference.issues:

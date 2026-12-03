@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { MemoryStore, TestTimestamp } = require("../helpers/memory-store");
-const { photo } = require("../helpers/identity-fixture");
+const { frames } = require("../helpers/liveness-fixture");
 const ApiError = require("../../src/shared/api-error");
 
 function fixture() {
@@ -19,9 +19,16 @@ function fixture() {
       updateUser: async (uid, patch) => writes.push({ uid, ...patch }),
       revokeRefreshTokens: async uid => revoked.push(uid) } });
   const begin = () => service.begin({ data: { email: "customer@example.test" } });
-  const verify = recoveryId => service.verify({ data: { recoveryId, faceImage: photo(2) } });
+  const beginLiveness = async recoveryId => {
+    const challenge = await service.beginLiveness({ data: { recoveryId } });
+    now += 11_000;
+    return challenge;
+  };
+  const submit = data => service.verify({ data });
+  const verify = async recoveryId => submit({ recoveryId, ...await beginLiveness(recoveryId), frames: frames() });
   const complete = resetToken => service.complete({ data: { resetToken, password: "ChangedPassword#2034" } });
-  return { db, writes, revoked, begin, verify, complete, setMatch: value => { match = value; }, advance: ms => { now += ms; } };
+  return { db, writes, revoked, begin, beginLiveness, submit, verify, complete,
+    setMatch: value => { match = value; }, advance: ms => { now += ms; } };
 }
 
 test("only a fresh successful face match grants an in-app reset; both challenge and reset token are single use", async () => {
@@ -39,6 +46,24 @@ test("only a fresh successful face match grants an in-app reset; both challenge 
   assert.equal(f.writes.length, 1);
   assert.deepEqual(f.revoked, ["customer"]);
   assert.equal(f.db.records["biometricLoginDevices/customer"].status, "revoked");
+});
+
+test("rejects old photo uploads and reused capture bytes, with three attempts per recovery", async () => {
+  const f = fixture(), { recoveryId } = await f.begin();
+  const first = await f.beginLiveness(recoveryId), capture = frames();
+  await assert.rejects(f.submit({ recoveryId, attemptId: first.attemptId, faceImage: capture[0].jpeg }), { code: "failed-precondition" });
+  f.setMatch(false);
+  await assert.rejects(f.submit({ recoveryId, attemptId: first.attemptId, frames: capture }), { code: "failed-precondition" });
+  f.setMatch(true);
+  const second = await f.beginLiveness(recoveryId);
+  assert.notDeepEqual(second.actions, first.actions);
+  await assert.rejects(f.submit({ recoveryId, attemptId: second.attemptId,
+    frames: capture.map(frame => ({ ...frame, at: frame.at + 1 })) }), { code: "failed-precondition" });
+  const third = await f.beginLiveness(recoveryId);
+  await assert.rejects(f.beginLiveness(recoveryId), { code: "resource-exhausted" });
+  const data = { recoveryId, attemptId: third.attemptId, frames: frames() };
+  const results = await Promise.allSettled([f.submit(data), f.submit(data)]);
+  assert.equal(results.filter(result => result.status === "fulfilled").length, 1);
 });
 
 test("an expired or superseded reset grant cannot change the password", async () => {

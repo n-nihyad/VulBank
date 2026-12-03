@@ -1,4 +1,5 @@
 const ApiError = require("../shared/api-error");
+const transactionalEmail = require("../shared/email/template");
 
 module.exports = function onboardingEmail({ apiKey, from }) {
   return {
@@ -19,7 +20,17 @@ module.exports = function onboardingEmail({ apiKey, from }) {
           from,
           to: [email],
           subject: "VulBank · Tài khoản của bạn đã sẵn sàng",
-          text: `Tài khoản VulBank của bạn đã được xác minh và tạo thành công.\n\nEmail đăng nhập: ${email}\nMật khẩu ban đầu: ${password}\n\nHãy đăng nhập vào ứng dụng VulBank và đổi mật khẩu sau khi đăng nhập.\n`,
+          ...transactionalEmail({
+            preview: "Thông tin đăng nhập VulBank.",
+            category: "Mở tài khoản",
+            heading: "Tài khoản của bạn đã sẵn sàng",
+            introduction: "Tài khoản VulBank của bạn đã được xác minh và tạo thành công.",
+            fields: [{ label: "Email đăng nhập", value: email }, { label: "Mật khẩu ban đầu", value: password }],
+            nextStep: {
+              title: "Đăng nhập lần đầu",
+              description: "Mở ứng dụng VulBank, đăng nhập và đổi mật khẩu.",
+            },
+          }),
         }),
       };
       for (let attempt = 0; attempt < 2; attempt++) {

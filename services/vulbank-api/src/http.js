@@ -29,7 +29,7 @@ module.exports = function createApp({ actions, verifyIdToken, verifyAppCheck, ip
     if (typeof token !== "string" || !token || token.length > 16384) throw new ApiError("unauthenticated", "App verification is required.");
     try { await verifyAppCheck(token); } catch { throw new ApiError("unauthenticated", "App verification failed."); }
   }
-  const jsonLimit = Object.fromEntries(Object.entries({ standard: "64kb", image: "7mb", onboarding: "14mb" })
+  const jsonLimit = Object.fromEntries(Object.entries({ standard: "64kb", liveness: "3mb", onboarding: "14mb" })
     .map(([size, limit]) => [size, express.json({ limit, strict: true })]));
   app.get("/health", (_request, response) => response.json({ status: "ok", service: "vulbank-api" }));
   if (passwordRecovery) {
@@ -40,7 +40,7 @@ module.exports = function createApp({ actions, verifyIdToken, verifyAppCheck, ip
         next();
       } catch (error) { next(error); }
     }, (request, response, next) => {
-      jsonLimit[request.params.action === "verify" ? "image" : "standard"](request, response, next);
+      jsonLimit[request.params.action === "verify" ? "liveness" : "standard"](request, response, next);
     }, async (request, response, next) => {
       try {
         if (!request.is("application/json") || !request.body || Array.isArray(request.body)) throw new ApiError("invalid-argument", "A JSON object is required.");
@@ -76,8 +76,8 @@ module.exports = function createApp({ actions, verifyIdToken, verifyAppCheck, ip
   });
   app.post("/api/banking/:action", (request, response, next) => {
     const action = request.params.action;
-    const size = action === "createCustomer" ? "onboarding"
-      : ["changeCustomerPhone", "completeTransactionWithFace"].includes(action) ? "image" : "standard";
+    const size = ["createCustomer", "submitPhoneChangeRequest"].includes(action) ? "onboarding"
+      : ["changeCustomerPhone", "completeTransactionWithFace"].includes(action) ? "liveness" : "standard";
     jsonLimit[size](request, response, next);
   }, async (request, response, next) => {
     try {

@@ -46,15 +46,17 @@ test("exactly 5,000,000 VND requires OTP followed by a successful face match", a
   const f = fixture();
   const authorization = await start(f, 5_000_000);
   assert.equal(authorization.requiresPhoto, true);
-  const proof = f.faceProof(authorization.challengeId);
-  await assert.rejects(f.transactions.completeFace(proof), { code: "failed-precondition" });
+  await assert.rejects(f.faceProof(authorization.challengeId), { code: "failed-precondition" });
   assert.equal((await complete(f, authorization)).status, "awaiting_face");
   await assert.rejects(complete(f, authorization), { code: "failed-precondition" });
   assert.equal(journal(f, authorization), undefined);
   f.face.verifyRegistered = async () => { throw new ApiError("failed-precondition", "Face mismatch"); };
-  await assert.rejects(f.transactions.completeFace(proof), { code: "failed-precondition" });
+  const failed = await f.faceProof(authorization.challengeId);
+  await assert.rejects(f.transactions.completeFace(failed), { code: "failed-precondition" });
+  await assert.rejects(f.transactions.completeFace(failed), { code: "permission-denied" });
   assert.equal(f.db.records[`accounts/${source}`].balance, 20_000_000);
   f.face.verifyRegistered = async (path) => assert.equal(path, f.db.records["users/customer"].ekycReferencePhotoPath);
+  const proof = await f.faceProof(authorization.challengeId);
   assert.equal((await f.transactions.completeFace(proof)).status, "completed");
   await assert.rejects(f.transactions.completeFace(proof), { code: "failed-precondition" });
   assert.equal(journal(f, authorization).faceVerification, undefined);
@@ -87,8 +89,9 @@ test("OTP and face confirmation each expire at their own five-minute deadline", 
   assert.equal(journal(f, otp), undefined);
   const face = await start(f, 5_000_001);
   await complete(f, face);
+  const proof = await f.faceProof(face.challengeId);
   f.advance(300_000);
-  await assert.rejects(f.transactions.completeFace(f.faceProof(face.challengeId)), { code: "deadline-exceeded" });
+  await assert.rejects(f.transactions.completeFace(proof), { code: "deadline-exceeded" });
   assert.equal(journal(f, face), undefined);
 });
 
@@ -106,7 +109,7 @@ test("expiry during settlement reads or external face verification prevents writ
   const face = await start(f, 5_000_000);
   await complete(f, face);
   f.face.verifyRegistered = async () => f.advance(300_000);
-  await assert.rejects(f.transactions.completeFace(f.faceProof(face.challengeId)), { code: "deadline-exceeded" });
+  await assert.rejects(f.transactions.completeFace(await f.faceProof(face.challengeId)), { code: "deadline-exceeded" });
   assert.equal(journal(f, face), undefined);
 });
 
@@ -155,7 +158,7 @@ for (const amount of [4_999_999, 5_000_000]) {
     if (amount >= 5_000_000) {
       assert.equal(order.status, "awaiting_face");
       assert.equal(f.db.records[`paymentOrders/${authorization.challengeId}`], undefined);
-      order = await handlers.completeFace(f.faceProof(authorization.challengeId));
+      order = await handlers.completeFace(await f.faceProof(authorization.challengeId, handlers));
     }
     assert.match(order.paymentUrl, /^https:\/\/sandbox.vnpayment.vn\//);
     assert.equal(journal(f, authorization), undefined);

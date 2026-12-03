@@ -1,6 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { MemoryStore } = require("../helpers/memory-store");
+const { MemoryStore, TestTimestamp } = require("../helpers/memory-store");
+const { frames } = require("../helpers/liveness-fixture");
 const { evidence, photo } = require("../helpers/identity-fixture");
 const ApiError = require("../../src/shared/api-error");
 const createFace = require("../../src/identity/face-verification");
@@ -28,26 +29,25 @@ test("onboarding requires an officer ID check and both photos, then stores the e
   assert.equal(db.records[`accounts/${result.accountId}`].ownerId, "created");
 });
 
-test("Face Service request sends both images and accepts only a positive single-face decision", async () => {
-  let decision = "MATCH", candidateCount = 1;
+test("Face Service request sends the reference and server challenge with the ordered frames", async () => {
+  let verified = true;
   const candidate = createFace.decodeImage(photo(23)), reference = createFace.decodeImage(photo(52));
+  const actions = ["turn_left", "look_up", "turn_right"], samples = [{ at: 0, bytes: candidate.bytes }];
   const client = createFace({ url: "http://127.0.0.1:8000", key: "integration-test-key-at-least-32-characters",
     storage: { readImage: async (path) => { assert.equal(path, "registered"); return reference; } },
     fetcher: async (url, options) => {
-      assert.equal(url.pathname, "/v1/verify");
+      assert.equal(url.pathname, "/v1/verify-live");
       assert.equal(options.method, "POST");
       assert.ok(options.headers["X-Service-API-Key"].startsWith("integration-test"));
       assert.deepEqual(Buffer.from(await options.body.get("reference_image").arrayBuffer()), reference.bytes);
-      assert.deepEqual(Buffer.from(await options.body.get("candidate_image").arrayBuffer()), candidate.bytes);
-      return { ok: true, json: async () => ({ decision, reference_face_count: 1, candidate_face_count: candidateCount }) };
+      assert.equal(options.body.has("candidate_image"), false);
+      assert.deepEqual(JSON.parse(options.body.get("challenge")), { actions, times: [0] });
+      assert.deepEqual(Buffer.from(await options.body.get("frames").arrayBuffer()), candidate.bytes);
+      return { ok: true, json: async () => ({ verified }) };
     } });
-  await client.verifyRegistered("registered", candidate);
-  for (const rejected of ["NO_MATCH", "REVIEW_REQUIRED"]) {
-    decision = rejected;
-    await assert.rejects(client.verifyRegistered("registered", candidate), { code: "failed-precondition" });
-  }
-  decision = "MATCH"; candidateCount = 2;
-  await assert.rejects(client.verifyRegistered("registered", candidate), { code: "failed-precondition" });
+  await client.verifyRegistered("registered", { actions, samples });
+  verified = false;
+  await assert.rejects(client.verifyRegistered("registered", { actions, samples }), { code: "failed-precondition" });
 });
 
 test("phone change is verified automatically, keeps recipient routing and retries a partial Auth update", async () => {
@@ -57,7 +57,8 @@ test("phone change is verified automatically, keeps recipient routing and retrie
     "customerPhones/+84333123456": { uid: "customer", phone: phoneAuth, accountId: "1000000001", accountType: "checking" },
   });
   const transaction = db.runTransaction.bind(db);
-  const change = require("../../src/accounts/change-phone")({ db, FieldValue: { serverTimestamp: () => 1700 }, now: () => time,
+  const change = require("../../src/accounts/change-phone")({ db, Timestamp: TestTimestamp,
+    FieldValue: { serverTimestamp: () => 1700 }, now: () => time,
     face: { verifyRegistered: async (path) => {
       assert.equal(path, "registered");
       if (!match) throw new ApiError("failed-precondition", "Face mismatch");
@@ -71,14 +72,21 @@ test("phone change is verified automatically, keeps recipient routing and retrie
         };
       },
     } });
-  const request = { auth: { uid: "customer" }, data: { phone: "0901234567", faceImage: photo(3) } };
-  await assert.rejects(change(request), { code: "failed-precondition" });
+  const request = { auth: { uid: "customer" }, data: { phone: "0901234567" } };
+  async function proof() {
+    const { attemptId } = await change.begin(request);
+    time += 11_000;
+    return { ...request, data: { ...request.data, attemptId, frames: frames() } };
+  }
+  const first = await proof();
+  await assert.rejects(change.change({ ...first, data: { ...first.data, phone: "0912345678" } }), { code: "permission-denied" });
+  await assert.rejects(change.change(first), { code: "failed-precondition" });
   assert.equal(writes, 0);
   match = true; time += 2000;
-  await assert.rejects(change(request), { code: "unavailable" });
+  await assert.rejects(change.change(await proof()), { code: "unavailable" });
   assert.notEqual(db.records["users/customer"].phone, phoneAuth);
   time += 2000;
-  assert.deepEqual(await change(request), { phone: "+84901234567" });
+  assert.deepEqual(await change.change(await proof()), { phone: "+84901234567" });
   assert.equal(writes, 1);
   assert.equal(db.records["users/customer"].phone, phoneAuth);
   assert.equal(db.records["customerPhones/+84333123456"], undefined);

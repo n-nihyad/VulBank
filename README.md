@@ -11,11 +11,13 @@ Android Java/XML dùng Firebase Authentication để đăng nhập, Firestore đ
 
 ## Luồng nghiệp vụ
 
-- Nhân viên nhập thông tin, tải ảnh mặt trước CCCD, đối chiếu thông tin với CCCD gốc và chụp khách tại quầy. InsightFace phát hiện và trích xuất chân dung từ ảnh CCCD. Chỉ khi dịch vụ trả về `MATCH` với đúng một khuôn mặt mỗi ảnh, Express mới lưu ảnh vừa chụp, tạo Firebase Auth và ghi hồ sơ cùng tài khoản ngân hàng. Nếu đối chiếu thất bại, nhân viên có thể thay ảnh và thử lại.
-- Khách vào **Hồ sơ → Thiết lập hoặc đổi PIN giao dịch** và xác nhận mật khẩu để đặt PIN sáu chữ số. Sau khi xem lại giao dịch và nhập đúng PIN, app hiển thị và tự điền System OTP. Khách nhấn **Xác nhận**. Khoản dưới **5.000.000 VND** có thể ghi sổ ngay. Từ đúng **5.000.000 VND**, app yêu cầu chụp khuôn mặt sau khi backend xác nhận OTP. Mã OTP và bước chụp ảnh có thời hạn riêng, mỗi bước tối đa 5 phút. Nếu đóng phiên trước khi xác nhận mã, khách có thể bắt đầu lại để lấy mã mới.
-- Bật **Đăng nhập sinh trắc học** trong Hồ sơ. Android BiometricPrompt xác thực cục bộ bằng sinh trắc học mạnh và dùng khóa riêng trong Android Keystore để ký thử thách. Express kiểm tra chữ ký P-256 rồi cấp Firebase custom token. Ảnh camera chỉ dùng cho Face Verification.
-- Đổi số trong Hồ sơ bằng ảnh mới. Sau khi đối chiếu thành công, Express cập nhật Firebase Auth, hồ sơ và chỉ mục tra cứu theo số điện thoại. Nếu mất kết nối lúc đồng bộ, xác minh lại với cùng số mới để hoàn tất.
-- **Quên mật khẩu** dùng email để tìm tài khoản, rồi đối chiếu ảnh mới với ảnh eKYC. Express cấp quyền đặt mật khẩu trong 5 phút và dùng một lần. App đặt mật khẩu trực tiếp. Sau đó khách đăng nhập lại bằng mật khẩu mới.
+- Nhân viên nhập thông tin, tải ảnh mặt trước CCCD, đối chiếu thông tin với CCCD gốc và chụp khách tại quầy. Sau khi nhân viên xác nhận đã kiểm tra CCCD, Express lưu ảnh chụp tại quầy làm mẫu eKYC và tạo hồ sơ cùng tài khoản ngân hàng.
+- Khách vào **Hồ sơ → Thiết lập hoặc đổi PIN giao dịch** và xác nhận mật khẩu để đặt PIN sáu chữ số. Sau khi xem lại giao dịch và nhập đúng PIN, app hiển thị và tự điền System OTP. Khách nhấn **Xác nhận**. Khoản dưới **5.000.000 VND** có thể ghi sổ ngay. Từ đúng **5.000.000 VND**, app yêu cầu thực hiện các hành động ngẫu nhiên trước camera sau khi backend xác nhận OTP. Mã OTP và bước xác minh khuôn mặt có thời hạn riêng, mỗi bước tối đa 5 phút. Nếu đóng phiên trước khi xác nhận mã, khách có thể bắt đầu lại để lấy mã mới.
+- Bật **Đăng nhập sinh trắc học** trong Hồ sơ. Android BiometricPrompt xác thực cục bộ bằng sinh trắc học mạnh và dùng khóa riêng trong Android Keystore để ký thử thách. Express kiểm tra chữ ký P-256 rồi cấp Firebase custom token.
+- Đổi số trong Hồ sơ bằng thử thách camera gắn với số mới. Sau khi xác minh thành công, Express cập nhật Firebase Auth, hồ sơ và chỉ mục tra cứu theo số điện thoại. Nếu mất kết nối lúc đồng bộ, xác minh lại với cùng số mới để hoàn tất.
+- Khi không thể xác minh khuôn mặt, khách mở **Hồ sơ → Yêu cầu đổi số điện thoại**, nhập số mới và lý do, có thể đính kèm ảnh CCCD. Trong **Danh sách khách hàng → Yêu cầu đổi số**, nhân viên đối chiếu ảnh eKYC với ảnh đính kèm và kiểm tra danh tính cùng CCCD gốc tại quầy trước khi duyệt. Nếu từ chối, nhân viên ghi lý do. Nếu đồng bộ bị gián đoạn, yêu cầu ở trạng thái **Đang cập nhật** để nhân viên tiếp tục. Khi hoàn tất, hệ thống thu hồi phiên cũ, thông báo trong ứng dụng và lưu nhật ký xử lý. Ảnh CCCD dùng kho ảnh riêng tư hiện có.
+- **Quên mật khẩu** dùng email để tìm tài khoản, rồi thực hiện thử thách camera. Express cấp quyền đặt mật khẩu trong 5 phút và dùng một lần. App đặt mật khẩu trực tiếp. Sau đó khách đăng nhập lại bằng mật khẩu mới.
+- Ba nhóm luồng trên dùng chung Active Liveness và đối chiếu eKYC. Server chọn ba hành động từ quay trái, quay phải, cúi cằm và ngẩng cằm. Service kiểm tra thứ tự, sự liên tục của khuôn mặt và dấu hiệu giả mạo, rồi tự chọn khung hình đạt chất lượng từ lượt vừa quay. Mỗi phiên có tối đa ba lượt, mỗi lượt có thử thách riêng và dùng một lần.
 - Các chức năng tài chính kiểm tra vai trò, quyền sở hữu, trạng thái tài khoản, số dư và hạn mức tương ứng. Khi một thao tác yêu cầu Face Verification mà hồ sơ thiếu ảnh đăng ký, app hướng dẫn khách liên hệ nhân viên để bổ sung mẫu.
 - VNPay tạo lệnh thanh toán sau khi giao dịch đã qua các bước xác thực tương ứng. IPN có chữ ký hợp lệ mới ghi có. URL quay lại app để kiểm tra trạng thái. Các giao dịch tại quầy, thanh toán khoản vay, tiện ích và chuyển khoản dùng chung quy trình xác thực và logic ghi sổ.
 
@@ -25,7 +27,7 @@ Android Java/XML dùng Firebase Authentication để đăng nhập, Firestore đ
 
 1. Bật Firebase Authentication Email/Password và Firestore trong project. Tạo tài khoản nhân viên trong Firebase Auth và tạo `users/{uid}` tương ứng với `role: "officer"`, `fullName`, `email` và `disabled: false`.
 2. Từ thư mục `firebase/`, chạy `npm ci`, sau đó chạy `npx firebase deploy --only firestore:rules,firestore:indexes --project PROJECT_ID` với ID dự án đích. Tạo khách qua luồng tại quầy. Dùng dữ liệu danh mục, đối tác hoặc chi nhánh demo trong `services/vulbank-api/data/` nếu cần dữ liệu cho các chức năng đó.
-3. Trong Supabase, tạo bucket `ekyc` ở chế độ riêng tư và giới hạn JPEG/PNG, tối đa 5 MiB mỗi ảnh. Cấp khóa server cho Express. Ảnh CCCD và ảnh dùng để so khớp được xử lý cho từng yêu cầu. Ảnh khách chụp tại quầy là mẫu eKYC được lưu.
+3. Trong Supabase, tạo bucket `ekyc` ở chế độ riêng tư và giới hạn JPEG/PNG, tối đa 5 MiB mỗi ảnh. Cấp khóa server cho Express. Ảnh khách chụp tại quầy là mẫu eKYC được lưu. Các khung hình thử thách chỉ được xử lý trong từng yêu cầu.
 
 ### Face Verification Service
 
@@ -36,7 +38,7 @@ docker build -t vulbank-face-verification .
 docker run --rm -p 127.0.0.1:8000:8000 --env-file .env vulbank-face-verification
 ```
 
-Docker tải sẵn `buffalo_sc` khi build. Trên Render, đặt `PORT=8000` và `FACE_MODEL_NAME=buffalo_sc` hoặc xóa cấu hình model cũ để dùng mặc định trong image. Kiểm tra `GET /health` khi model đã nạp. Khi host API và dịch vụ khuôn mặt ở các máy khác nhau, cung cấp URL HTTPS cho Express. Xem chi tiết thiết lập model, ngưỡng, API và kiểm thử trong [hướng dẫn Face Verification Service](services/face-verification-service/README.md).
+Docker đóng gói `buffalo_sc` và mô hình chống giả mạo `anti-spoof-mn3`. Trên Render, đặt `PORT=8000` và `FACE_MODEL_NAME=buffalo_sc` hoặc dùng mặc định trong image. Kiểm tra `GET /health` khi hai model đã nạp. Khi host API và dịch vụ khuôn mặt ở các máy khác nhau, cung cấp URL HTTPS cho Express. Phát hành Android, Express và Face Service cùng phiên bản trước khi mở lại các luồng xác minh khuôn mặt. Nếu nâng cấp từ bản chỉ dùng ảnh đơn, APK cũ cần cập nhật. Xem [hướng dẫn Face Verification Service](services/face-verification-service/README.md).
 
 ### Express
 
@@ -47,6 +49,7 @@ Trong `services/vulbank-api/`, dùng Node.js từ 24.12.0 đến trước 25 và
 | `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON` | ID và credential Firebase Admin của môi trường đích |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_EKYC_BUCKET` | URL, khóa server và bucket riêng tư |
 | `FACE_VERIFICATION_URL`, `FACE_SERVICE_API_KEY` | URL gốc của Face Verification Service. Khóa trùng với `FACE_API_KEY` phía FastAPI |
+| `RESEND_API_KEY`, `ONBOARDING_EMAIL_FROM` | Khóa Resend và địa chỉ gửi email cấp tài khoản |
 | `TRANSACTION_AUTH_SECRET` | Bí mật ổn định ít nhất 32 ký tự để bảo vệ PIN và OTP |
 | `VNPAY_ENABLED`, `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`, `VNPAY_RETURN_URL` | Cấu hình merchant sandbox. Đặt `VNPAY_ENV=sandbox` |
 | `ENFORCE_APP_CHECK`, `TRUST_PROXY_HOPS` | App Check phải đồng bộ với APK. Số reverse proxy tin cậy theo cấu hình host |
@@ -90,9 +93,9 @@ APK debug được tạo tại `mobile/app/build/outputs/apk/debug/app-debug.apk
 
 | Phạm vi | Kết quả |
 | --- | --- |
-| Express | Build và ESLint đạt. **106/106** bài test đạt, gồm PIN sai và khóa tạm, mốc 4.999.999 và 5.000.000 VND, mã hết hạn, mã đã dùng, mã gắn với giao dịch, ghi sổ và callback VNPay lặp. |
+| Express | Build và ESLint đạt. **107/107** bài test đạt, gồm hai mốc 4.999.999 và 5.000.000 VND, thử thách liveness dùng một lần, giới hạn ba lượt, dữ liệu đã gửi và callback VNPay lặp. |
 | Express + Firebase Emulator | Tạo hai khách mới qua HTTP, kiểm tra quyền Firestore và xác nhận hai mức giao dịch. IPN ký bằng khóa thử nghiệm ghi có đúng một lần. Đổi số cập nhật Auth, Firestore và chỉ mục. Chữ ký P-256 cấp Firebase custom token đổi được thành phiên. Quyền đặt lại mật khẩu dùng một lần và mật khẩu mới đăng nhập được. Tích hợp dùng adapter lưu ảnh trong bộ nhớ và dịch vụ Face giả lập. |
-| Face Verification Service | **19/19** bài test FastAPI và xử lý ảnh đạt. Docker chạy model InsightFace `buffalo_l` thật và trả đúng `MATCH` cho chân dung trên thẻ mẫu, `NO_MATCH` cho hai người khác nhau và `REVIEW_REQUIRED` cho ảnh mờ hoặc có nhiều mặt. |
+| Face Verification Service | **26/26** bài test đạt. Kiểm thử tích hợp Docker nạp `buffalo_sc` và `anti-spoof-mn3` rồi từ chối ba lượt gửi chuỗi 43 khung hình tĩnh trong container giới hạn 0,1 CPU và 512 MiB. Xem [số đo tài nguyên](services/face-verification-service/README.md#docker-and-render). |
 | Android | Build APK debug và biên dịch Java release đạt. **33/33** unit test và **12/12** instrumentation test đạt trên Pixel 8 AVD. Lint có **0 lỗi, 409 cảnh báo**. Kiểm tra OTP chỉ chuyển bước sau khi khách xác nhận. |
 
 Kiểm thử trên môi trường đích còn cần một thiết bị đã đăng ký sinh trắc học mạnh để xác nhận BiometricPrompt, cấu hình Supabase và thông tin merchant để chạy một phiên VNPay sandbox từ Android đến IPN. Các ca đối chiếu trong Docker dùng ảnh mẫu.

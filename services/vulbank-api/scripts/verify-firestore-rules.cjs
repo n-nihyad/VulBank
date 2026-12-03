@@ -10,6 +10,7 @@ const { createBankingApp } = require("../src/bootstrap");
 const deviceKey = require("../src/identity/device-key");
 const vnpay = require("../src/transactions/vnpay");
 const { evidence, photo } = require("../tests/helpers/identity-fixture");
+const { frames } = require("../tests/helpers/liveness-fixture");
 
 const projectId = "demo-vulbank";
 const firestoreHost = process.env.FIRESTORE_EMULATOR_HOST;
@@ -53,18 +54,30 @@ async function verify() {
     privateKey: signer.privateKey.export({ type: "pkcs8", format: "pem" }),
   }) });
   const db = getFirestore(firebase), auth = getAuth(firebase);
+  const passwords = new Map(), originalFetch = globalThis.fetch;
+  globalThis.fetch = (url, options) => {
+    if (url !== "https://api.resend.com/emails") return originalFetch(url, options);
+    const { to, text } = JSON.parse(options.body);
+    passwords.set(to[0], /Mật khẩu ban đầu: ([^\n]+)/.exec(text)[1]);
+    return Promise.resolve(new globalThis.Response(null, { status: 200 }));
+  };
   let apiServer;
   const faceServer = createServer(async (request, response) => {
     try {
-      assert.equal(request.url, "/v1/verify");
+      assert.equal(request.url, "/v1/verify-live");
       assert.equal(request.headers["x-service-api-key"], key);
+      assert.ok(Number(request.headers["content-length"]) > 0);
       const body = await new globalThis.Response(request, { headers: { "content-type": request.headers["content-type"] } }).formData();
       const reference = Buffer.from(await body.get("reference_image").arrayBuffer());
-      const candidate = Buffer.from(await body.get("candidate_image").arrayBuffer());
+      const { actions, times } = JSON.parse(body.get("challenge"));
+      const samples = body.getAll("frames");
+      assert.equal(new Set(actions).size, 3);
+      assert.equal(samples.length, times.length);
+      assert.equal(body.has("candidate_image"), false);
+      const candidate = Buffer.from(await samples[0].arrayBuffer());
       assert.ok([1, 2].includes(reference[3]));
       response.setHeader("content-type", "application/json");
-      response.end(JSON.stringify({ decision: candidate[3] === 2 ? "MATCH" : "NO_MATCH",
-        reference_face_count: 1, candidate_face_count: 1 }));
+      response.end(JSON.stringify({ verified: candidate[3] === 2 }));
     } catch (error) {
       console.error(error);
       response.writeHead(500).end();
@@ -74,11 +87,13 @@ async function verify() {
     const images = new Map();
     const storage = { saveImage: async (path, image) => images.set(path, image),
       readImage: async path => { assert.ok(images.has(path)); return images.get(path); },
+      createRead: async path => { assert.ok(images.has(path)); return { imageUrl: `https://example.test/${path}` }; },
       removeImage: async path => images.delete(path) };
     const env = { TRANSACTION_AUTH_SECRET: "emulator-transaction-authorization-key", FACE_SERVICE_API_KEY: key,
       FACE_VERIFICATION_URL: await listen(faceServer),
       VNPAY_ENABLED: "true", VNPAY_ENV: "sandbox", VNPAY_TMN_CODE: merchant, VNPAY_HASH_SECRET: merchantSecret,
-      VNPAY_RETURN_URL: "https://example.test/api/payments/vnpay/return" };
+      VNPAY_RETURN_URL: "https://example.test/api/payments/vnpay/return",
+      RESEND_API_KEY: "fake-resend-key", ONBOARDING_EMAIL_FROM: "VulBank <demo@example.test>" };
     const app = createBankingApp({ env, db, auth, storage, trustProxy: 0 });
     apiServer = createServer(app);
     const apiUrl = await listen(apiServer);
@@ -91,19 +106,27 @@ async function verify() {
       return result.data;
     }
     const bank = (action, data, user, expected) => post("banking", action, data, user, expected);
-    const officer = await identity("signUp", { email: `${randomUUID()}@example.test`, password });
+    async function capture(namespace, action, data, actor, marker) {
+      const { attemptId } = await post(namespace, action, data, actor);
+      await delay(10_850);
+      return { ...data, attemptId, frames: frames(marker) };
+    }
+    const officerEmail = `${randomUUID()}@example.test`;
+    const officer = await identity("signUp", { email: officerEmail, password });
     await db.doc(`users/${officer.localId}`).set({ role: "officer" });
     const details = { ...evidence, fullName: "Fresh Customer", email: `${randomUUID()}@example.test`,
       temporaryPassword: password, accountType: "checking", phone: "0333123456" };
     await bank("createCustomer", { ...details, documentChecked: false }, officer, 412);
-    await bank("createCustomer", { ...details, faceImage: photo(0) }, officer, 412);
+    await bank("createCustomer", { ...details, faceImage: "aW52YWxpZA==" }, officer, 400);
     await assert.rejects(auth.getUserByEmail(details.email), { code: "auth/user-not-found" });
     assert.equal(images.size, 0);
     const first = await bank("createCustomer", details, officer);
     const secondEmail = `${randomUUID()}@example.test`;
     const second = await bank("createCustomer", { ...details, phone: "0901234567", email: secondEmail }, officer);
-    let owner = await identity("signInWithPassword", { email: details.email, password });
-    const outsider = await identity("signInWithPassword", { email: secondEmail, password });
+    const firstPassword = passwords.get(details.email);
+    assert.ok(firstPassword);
+    let owner = await identity("signInWithPassword", { email: details.email, password: firstPassword });
+    const outsider = await identity("signInWithPassword", { email: secondEmail, password: passwords.get(secondEmail) });
     const ownerRef = db.doc(`users/${first.uid}`), account = `accounts/${first.accountId}`;
     assert.equal((await ownerRef.get()).get("ekycStatus"), "verified");
     const image = images.get((await ownerRef.get()).get("ekycReferencePhotoPath"));
@@ -121,9 +144,11 @@ async function verify() {
     const confirm = (challenge, expected) => bank("completeTransaction", {
       challengeId: challenge.challengeId, otp: challenge.otp,
     }, owner, expected);
+    const transactionCapture = (challenge, marker) => capture("banking", "beginTransactionLiveness",
+      { challengeId: challenge.challengeId }, owner, marker);
     const deposit = await start({ type: "deposit", sourceAccountId: first.accountId, amount: 10_000_000, fundingMethod: "vnpay" });
     assert.equal((await confirm(deposit)).status, "awaiting_face");
-    const depositOrder = await bank("completeTransactionWithFace", { challengeId: deposit.challengeId, faceImage: photo(2) }, owner);
+    const depositOrder = await bank("completeTransactionWithFace", await transactionCapture(deposit), owner);
     assert.equal((await db.doc(account).get()).get("balance"), 0);
     const order = await db.doc(`paymentOrders/${depositOrder.orderId}`).get();
     const query = { vnp_TmnCode: merchant, vnp_TxnRef: order.id, vnp_Amount: "1000000000",
@@ -149,14 +174,15 @@ async function verify() {
     assert.equal(await document(`accountEntries/${small.challengeId}_source`, outsider), 403);
     await delay(10_000);
     const large = await start(transfer(5_000_000));
-    await bank("completeTransactionWithFace", { challengeId: large.challengeId, faceImage: photo(2) }, owner, 412);
+    await bank("beginTransactionLiveness", { challengeId: large.challengeId }, owner, 412);
     assert.equal((await confirm(large)).status, "awaiting_face");
     await bank("completeTransactionWithFace", { challengeId: large.challengeId, faceImage: photo(0) }, owner, 412);
-    assert.equal((await bank("completeTransactionWithFace", { challengeId: large.challengeId, faceImage: photo(2) }, owner)).status, "completed");
+    await bank("completeTransactionWithFace", await transactionCapture(large, 0), owner, 412);
+    assert.equal((await bank("completeTransactionWithFace", await transactionCapture(large), owner)).status, "completed");
     assert.equal((await db.doc(account).get()).get("balance"), 1);
     assert.equal((await db.doc(`accounts/${second.accountId}`).get()).get("balance"), 9_999_999);
 
-    await bank("changeCustomerPhone", { phone: "0888123456", faceImage: photo(2) }, owner);
+    await bank("changeCustomerPhone", await capture("banking", "beginPhoneLiveness", { phone: "0888123456" }, owner), owner);
     assert.equal((await auth.getUser(first.uid)).phoneNumber, "+84888123456");
     assert.equal((await db.doc("customerPhones/+84888123456").get()).get("accountId"), first.accountId);
     assert.equal((await db.doc("customerPhones/+84333123456").get()).exists, false);
@@ -176,18 +202,52 @@ async function verify() {
     assert.equal(await document(account, owner), 200);
 
     const { recoveryId } = await post("password-recovery", "begin", { email: details.email });
-    const { resetToken } = await post("password-recovery", "verify", { recoveryId, faceImage: photo(2) });
-    await post("password-recovery", "verify", { recoveryId, faceImage: photo(2) }, null, 403);
+    const recoveryProof = await capture("password-recovery", "beginLiveness", { recoveryId });
+    const { resetToken } = await post("password-recovery", "verify", recoveryProof);
+    await post("password-recovery", "verify", recoveryProof, null, 403);
     await post("password-recovery", "complete", { resetToken, password: newPassword });
     await post("password-recovery", "complete", { resetToken, password: newPassword }, null, 403);
-    await identity("signInWithPassword", { email: details.email, password }, 400);
+    await identity("signInWithPassword", { email: details.email, password: firstPassword }, 400);
     await identity("signInWithPassword", { email: details.email, password: newPassword });
     assert.equal(await document(account, owner), 403, "Reset revokes existing Firestore access");
     assert.equal((await fetch(`${apiUrl}/password-reset`)).status, 404);
     await bank("getSmartOtpStatus", {}, officer, 404);
     await bank("submitEditRequest", {}, officer, 404);
-    console.log("Firebase emulator + Express: onboarding, financial rules, both OTP tiers, VNPay IPN replay, phone change, biometric token and password reset passed.");
+    await delay(1_100);
+    owner = await identity("signInWithPassword", { email: details.email, password: newPassword });
+    const reviewer = await identity("signInWithPassword", { email: officerEmail, password });
+    const requestPhone = "0911234567", form = { phone: requestPhone, reason: "Không thể xác minh bằng camera." };
+    const pending = await bank("submitPhoneChangeRequest", { ...form, documentImage: evidence.documentImage }, owner);
+    const reviewParams = { customerUid: first.uid, requestId: pending.requestId };
+    assert.equal((await bank("getMyPhoneChangeRequest", {}, owner)).request.status, "pending");
+    assert.equal((await auth.getUser(first.uid)).phoneNumber, "+84888123456");
+    assert.equal(await document(`phoneChangeRequests/${first.uid}`, owner), 403);
+    assert.equal(await document(`phoneChangeRequests/${first.uid}`, reviewer), 403);
+    await bank("getPhoneChangeEvidence", reviewParams, outsider, 403);
+    await bank("rejectPhoneChangeRequest", { ...reviewParams, reason: "" }, reviewer, 400);
+    const comparison = await bank("getPhoneChangeEvidence", reviewParams, reviewer);
+    assert.match(comparison.referenceUrl, /^https:/);
+    assert.match(comparison.documentUrl, /phone-change-requests/);
+    await bank("approvePhoneChangeRequest", reviewParams, reviewer, 412);
+    await bank("rejectPhoneChangeRequest", { ...reviewParams, reason: "Vui lòng mang CCCD gốc đến quầy." }, reviewer);
+    assert.equal((await bank("getMyPhoneChangeRequest", {}, owner)).request.status, "rejected");
+    assert.ok((await bank("getNotifications", {}, owner)).items.some(row => row.kind === "phone_change_rejected"));
+    await delay(2_100);
+    const retry = await bank("submitPhoneChangeRequest", form, owner);
+    const approval = { ...reviewParams, requestId: retry.requestId, identityCheckedAtBranch: true };
+    await bank("approvePhoneChangeRequest", approval, reviewer);
+    assert.equal((await auth.getUser(first.uid)).phoneNumber, "+84911234567");
+    assert.equal((await db.doc("customerPhones/+84911234567").get()).get("accountId"), first.accountId);
+    assert.equal((await db.doc("customerPhones/+84888123456").get()).exists, false);
+    await bank("getMyPhoneChangeRequest", {}, owner, 401);
+    await delay(1_100);
+    owner = await identity("signInWithPassword", { email: details.email, password: newPassword });
+    assert.equal((await bank("getMyPhoneChangeRequest", {}, owner)).request.status, "approved");
+    assert.ok((await bank("getNotifications", {}, owner)).items.some(row => row.kind === "phone_change_approved"));
+    assert.equal((await db.collection("securityAudits").where("requestId", "==", retry.requestId).get()).size, 3);
+    console.log("Firebase emulator + Express: onboarding, financial rules, both OTP tiers, VNPay IPN replay, phone change and review, biometric token and password reset passed.");
   } finally {
+    globalThis.fetch = originalFetch;
     if (apiServer) await new Promise(resolve => apiServer.close(resolve));
     await new Promise(resolve => faceServer.close(resolve));
     await db.terminate();

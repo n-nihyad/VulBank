@@ -1,7 +1,8 @@
 const { randomBytes, createHash } = require("node:crypto");
 const ApiError = require("../shared/api-error");
 const { requireText } = require("../shared/validation");
-const { decodeImage, requireReference } = require("./face-verification");
+const { requireReference } = require("./face-verification");
+const createLiveness = require("./liveness-challenge");
 const referencePhotoPath = require("./identity-reference");
 const passwordPolicy = require("../shared/password-policy");
 
@@ -16,6 +17,7 @@ module.exports = function passwordRecovery({ db, auth, face, FieldValue, Timesta
   const customers = db.collection("passwordResetCustomers");
   const profiles = db.collection("users");
   const quota = require("./verification-quota")(db, now);
+  const liveness = createLiveness({ db, Timestamp, now });
   const stamp = () => FieldValue.serverTimestamp();
   function reference(data, field) {
     const value = data[field];
@@ -47,32 +49,46 @@ module.exports = function passwordRecovery({ db, auth, face, FieldValue, Timesta
         attempts: 0, expiresAt: Timestamp.fromMillis(now() + FIVE_MINUTES), createdAt: stamp() });
       return { recoveryId, expiresInSeconds: FIVE_MINUTES / 1000 };
     },
+    async beginLiveness(request) {
+      const challenge = reference(request.data, "recoveryId");
+      return db.runTransaction(async (tx) => {
+        const row = (await tx.get(challenge)).data();
+        active(row, "awaiting_face");
+        if (!eligible(await tx.get(profiles.doc(row.uid)), row)) throw invalidGrant();
+        return liveness.issue(tx, challenge, row, { expiresAt: row.expiresAt.toMillis(), counter: "attempts" });
+      });
+    },
     async verify(request) {
       const challenge = reference(request.data, "recoveryId");
-      const candidate = decodeImage(request.data.faceImage);
+      const proof = createLiveness.capture(request.data);
       const pending = await db.runTransaction(async (tx) => {
         const row = (await tx.get(challenge)).data();
         active(row, "awaiting_face");
-        if (row.attempts >= 3) throw new ApiError("resource-exhausted", "Đã hết lượt chụp ảnh. Vui lòng thực hiện lại.");
         if (!eligible(await tx.get(profiles.doc(row.uid)), row)) throw invalidGrant();
-        tx.update(challenge, { attempts: row.attempts + 1 });
-        return row;
+        return { ...await liveness.claim(tx, challenge, row, proof, { expiresAt: row.expiresAt.toMillis() }), path: row.path };
       });
-      await face.verifyRegistered(pending.path, candidate);
-      const resetToken = token(), grant = reference({ resetToken }, "resetToken");
-      await db.runTransaction(async (tx) => {
-        const row = (await tx.get(challenge)).data();
-        active(row, "awaiting_face");
-        const customer = customers.doc(row.uid);
-        const [profile, current] = await Promise.all([tx.get(profiles.doc(row.uid)), tx.get(customer)]);
-        if (!eligible(profile, row)) throw invalidGrant();
-        if (current.get("processingUntil") > now()) throw new ApiError("unavailable", "Đang cập nhật mật khẩu. Vui lòng chờ.");
-        tx.update(challenge, { state: "used", usedAt: stamp() });
-        tx.create(grant, { uid: row.uid, email: row.email, path: row.path, state: "granted",
-          expiresAt: Timestamp.fromMillis(now() + FIVE_MINUTES), createdAt: stamp() });
-        tx.set(customer, { grantId: grant.id });
-      });
-      return { resetToken, expiresInSeconds: FIVE_MINUTES / 1000 };
+      if (pending.repeated) throw createLiveness.rejected();
+      try {
+        await face.verifyRegistered(pending.path, { actions: pending.actions, samples: proof.samples });
+        const resetToken = token(), grant = reference({ resetToken }, "resetToken");
+        await db.runTransaction(async (tx) => {
+          const row = (await tx.get(challenge)).data();
+          active(row, "awaiting_face");
+          liveness.requireCurrent(row, proof);
+          const customer = customers.doc(row.uid);
+          const [profile, current] = await Promise.all([tx.get(profiles.doc(row.uid)), tx.get(customer)]);
+          if (!eligible(profile, row)) throw invalidGrant();
+          if (current.get("processingUntil") > now()) throw new ApiError("unavailable", "Đang cập nhật mật khẩu. Vui lòng chờ.");
+          liveness.requireCurrent(row, proof);
+          tx.update(challenge, { state: "used", faceAttempt: null, usedAt: stamp() });
+          tx.create(grant, { uid: row.uid, email: row.email, path: row.path, state: "granted",
+            expiresAt: Timestamp.fromMillis(now() + FIVE_MINUTES), createdAt: stamp() });
+          tx.set(customer, { grantId: grant.id });
+        });
+        return { resetToken, expiresInSeconds: FIVE_MINUTES / 1000 };
+      } finally {
+        await liveness.release(challenge, proof);
+      }
     },
     async complete(request) {
       const grant = reference(request.data, "resetToken");

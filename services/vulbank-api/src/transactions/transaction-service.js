@@ -1,7 +1,8 @@
 const { normalizeOperation, OperationValidationError } = require("./operation-validation");
 const vnpay = require("./vnpay");
 const referencePhotoPath = require("../identity/identity-reference");
-const { decodeImage, requireReference } = require("../identity/face-verification");
+const { requireReference } = require("../identity/face-verification");
+const createLiveness = require("../identity/liveness-challenge");
 const ApiError = require("../shared/api-error");
 const accountEntries = require("./account-entries");
 
@@ -18,6 +19,7 @@ module.exports = function createTransactionHandlers({
   const stamp = () => FieldValue.serverTimestamp();
   const ref = (collection, id) => db.collection(collection).doc(id);
   const numbers = require("../accounts/account-numbers")({ db, FieldValue });
+  const liveness = createLiveness({ db, Timestamp, now });
   const authenticated = (request) => {
     if (!request.auth) throw error("unauthenticated", "Sign in to continue.");
     return request.auth.uid;
@@ -238,30 +240,44 @@ module.exports = function createTransactionHandlers({
     return apply();
   }
 
-  async function completeFace(request) {
+  async function transactionFace(request, proof) {
     const uid = authenticated(request), challengeId = id(request.data?.challengeId);
-    const challengeRef = ref("pendingTransactions", challengeId), candidate = decodeImage(request.data?.faceImage);
+    const challengeRef = ref("pendingTransactions", challengeId);
     const attempt = await db.runTransaction(async (tx) => {
       const challenge = requireChallenge(await tx.get(challengeRef), uid, "awaiting_face");
       if (challenge.expiresAt.toMillis() <= now()) return expire(tx, challengeRef);
-      if (challenge.faceAttempts >= 5) throw error("resource-exhausted", "Đã hết lượt xác minh. Vui lòng bắt đầu giao dịch lại.");
       const profile = await tx.get(ref("users", uid));
       checkProfile(profile.data());
       const path = requireReference(profile);
       if (path !== challenge.faceReferencePath) throw error("failed-precondition", "Ảnh eKYC đã thay đổi. Vui lòng thực hiện lại giao dịch.");
-      tx.update(challengeRef, { faceAttempts: challenge.faceAttempts + 1 });
-      return { path };
+      const expiresAt = challenge.expiresAt.toMillis();
+      if (!proof) return liveness.issue(tx, challengeRef, challenge, { expiresAt, counter: "faceAttempts" });
+      return { ...await liveness.claim(tx, challengeRef, challenge, proof, { expiresAt }), path };
     });
     if (attempt.failure) throw attempt.failure;
-    await face.verifyRegistered(attempt.path, candidate);
-    const outcome = await db.runTransaction(async (tx) => {
-      const challenge = requireChallenge(await tx.get(challengeRef), uid, "awaiting_face");
-      if (challenge.expiresAt.toMillis() <= now()) return expire(tx, challengeRef);
-      const faceVerification = { status: "verified", challengeId, referencePhotoPath: attempt.path, verifiedAt: stamp() };
-      return applyAuthorization(tx, challengeRef, challenge, () => prepareSettlement(tx, uid, challengeRef, challenge, faceVerification));
-    });
-    if (outcome.failure) throw outcome.failure;
-    return outcome;
+    if (!proof) return attempt;
+    if (attempt.repeated) throw createLiveness.rejected();
+    try {
+      await face.verifyRegistered(attempt.path, { actions: attempt.actions, samples: proof.samples });
+      const outcome = await db.runTransaction(async (tx) => {
+        const challenge = requireChallenge(await tx.get(challengeRef), uid, "awaiting_face");
+        if (challenge.expiresAt.toMillis() <= now()) return expire(tx, challengeRef);
+        liveness.requireCurrent(challenge, proof);
+        const faceVerification = { status: "verified", challengeId, referencePhotoPath: attempt.path, verifiedAt: stamp() };
+        return applyAuthorization(tx, challengeRef, challenge, async () => {
+          const settle = await prepareSettlement(tx, uid, challengeRef, challenge, faceVerification);
+          liveness.requireCurrent(challenge, proof);
+          return () => {
+            tx.update(challengeRef, { faceAttempt: null });
+            return settle();
+          };
+        });
+      });
+      if (outcome.failure) throw outcome.failure;
+      return outcome;
+    } finally {
+      await liveness.release(challengeRef, proof);
+    }
   }
 
   async function prepareSettlement(transaction, uid, challengeRef, challenge, faceVerification = null) {
@@ -429,5 +445,7 @@ module.exports = function createTransactionHandlers({
       return respond("99", "Settlement requires retry or reconciliation");
     }
   }
-  return { begin, complete, completeFace, status, paymentStatus, ipn, activity, cancel };
+  return { begin, complete, beginFace: (request) => transactionFace(request),
+    completeFace: (request) => transactionFace(request, createLiveness.capture(request.data || {})),
+    status, paymentStatus, ipn, activity, cancel };
 };

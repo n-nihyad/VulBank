@@ -67,7 +67,7 @@ class MemoryStore {
       const transaction = {
         get: async (ref) => { if (writes.length) throw new Error("Reads must precede writes"); return ref.isQuery ? this.querySnapshot(ref) : this.snapshot(ref.path); },
         create: (ref, data) => writes.push({ action: "create", ref, data }),
-        set: (ref, data) => writes.push({ action: "set", ref, data }),
+        set: (ref, data, options) => writes.push({ action: options?.merge ? "merge" : "set", ref, data }),
         update: (ref, data) => writes.push({ action: "update", ref, data }),
         delete: (ref) => writes.push({ action: "delete", ref }),
       };
@@ -77,7 +77,7 @@ class MemoryStore {
         if (action === "delete") { delete updated[ref.path]; continue; }
         if (action === "create" && updated[ref.path]) throw new Error("Already exists");
         if (action === "update" && !updated[ref.path]) throw new Error("Not found");
-        updated[ref.path] = action === "update" ? { ...updated[ref.path], ...clone(data) } : clone(data);
+        updated[ref.path] = ["update", "merge"].includes(action) ? { ...updated[ref.path], ...clone(data) } : clone(data);
       }
       this.records = updated;
       return result;

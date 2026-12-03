@@ -48,10 +48,10 @@ test("large cash withdrawals require a face match after System OTP", async () =>
   const f = fixture(), r = await receipt(f, "withdraw", { amount: 5000000 });
   const challenge = await f.transactions.begin(f.request({ operation: operation(r) }));
   assert.equal(challenge.status, "pending");
-  await assert.rejects(f.transactions.completeFace(f.faceProof(challenge.challengeId)), { code: "failed-precondition" });
+  await assert.rejects(f.faceProof(challenge.challengeId), { code: "failed-precondition" });
   assert.equal((await f.transactions.complete(f.proof(challenge.challengeId))).status, "awaiting_face");
   assert.equal(f.db.records["accounts/1000000001"].balance, 20_000_000);
-  await f.transactions.completeFace(f.faceProof(challenge.challengeId));
+  await f.transactions.completeFace(await f.faceProof(challenge.challengeId));
   assert.equal(f.db.records["accounts/1000000001"].balance, 15000000);
 });
 test("customers cannot create/cancel receipts and counter operations cannot bypass a receipt", async () => {

@@ -1,7 +1,7 @@
 const crypto = require("node:crypto");
 const { MemoryStore, TestTimestamp } = require("./memory-store");
 const ApiError = require("../../src/shared/api-error");
-const faceImage = Buffer.from([255, 216, 255, 1]).toString("base64");
+const { frames } = require("./liveness-fixture");
 module.exports = function fixture() {
   let time = Date.UTC(2026, 10, 26, 2);
   const db = new MemoryStore({
@@ -34,7 +34,11 @@ module.exports = function fixture() {
     return result;
   };
   const proof = (challengeId) => request({ challengeId, otp: codes.get(challengeId) });
-  const faceProof = (challengeId) => request({ challengeId, faceImage });
+  async function faceProof(challengeId, handlers = transactions) {
+    const { attemptId } = await handlers.beginFace(request({ challengeId }));
+    time += 11_000;
+    return request({ challengeId, attemptId, frames: frames() });
+  }
   async function quote(service, extra = {}) {
     return services.actions.quoteServiceOrder(request({ service, catalogVersion: 1, requestId: crypto.randomUUID(),
       values: { provider: "0", code: "CUSTOMER01", phone: "0333123456", ...extra.values }, ...extra }));
@@ -44,7 +48,7 @@ module.exports = function fixture() {
     const challenge = await transactions.begin(request({ operation: { type, sourceAccountId: "1000000001", amount: order.amount,
       billerType: order.service, billerCustomerCode: order.customerCode || order.reference, serviceOrderId: order.orderId } }));
     const result = await transactions.complete(proof(challenge.challengeId));
-    return challenge.requiresPhoto ? transactions.completeFace(faceProof(challenge.challengeId)) : result;
+    return challenge.requiresPhoto ? transactions.completeFace(await faceProof(challenge.challengeId)) : result;
   }
   return { ...options, request, proof, faceProof, face, pay, quote, notifications, catalog, services, operations, cashDeposits, transactions,
     advance: (ms) => { time += ms; } };

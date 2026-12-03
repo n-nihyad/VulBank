@@ -50,7 +50,7 @@ test("changing the registered eKYC photo during Face Verification prevents posti
   const f = fixture(), challenge = await large(f);
   await f.transactions.complete(f.proof(challenge.challengeId));
   f.face.verifyRegistered = async () => { f.db.records["users/customer"].ekycReferencePhotoPath = "new-reference"; };
-  await assert.rejects(f.transactions.completeFace(f.faceProof(challenge.challengeId)), { code: "failed-precondition" });
+  await assert.rejects(f.transactions.completeFace(await f.faceProof(challenge.challengeId)), { code: "failed-precondition" });
   assert.equal(f.db.records["accounts/1000000001"].balance, 20_000_000);
 });
 test("loan repayments update debt and balance atomically, enforce installments and can close the loan", async () => {

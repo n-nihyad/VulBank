@@ -49,6 +49,7 @@ function createBankingApp({ env, db, auth, storage, trustProxy, verifyAppCheck }
     },
     gatewayConfig: () => require("./transactions/vnpay-config")(env),
   });
+  const phoneChange = require("./accounts/change-phone")({ db, auth, face, FieldValue, Timestamp });
   const actions = {
     ...require("./accounts/customer-settings")({ db, auth, FieldValue, Timestamp }),
     ...require("./accounts/customer-access")({ db, auth, FieldValue }),
@@ -57,7 +58,9 @@ function createBankingApp({ env, db, auth, storage, trustProxy, verifyAppCheck }
     ...require("./identity/enrollment-photo")({ db, storage }),
     ...systemOtp.actions,
     registerBiometricLogin: deviceLogin.register,
-    changeCustomerPhone: require("./accounts/change-phone")({ db, auth, face, FieldValue }),
+    beginPhoneLiveness: phoneChange.begin,
+    changeCustomerPhone: phoneChange.change,
+    ...require("./accounts/phone-change-requests")({ db, storage, FieldValue, phoneChange, notifications }),
     ...require("./accounts/account-actions")({ db, auth, FieldValue, storage,
       onboardingEmail: require("./accounts/onboarding-email")({
         apiKey: env.RESEND_API_KEY, from: env.ONBOARDING_EMAIL_FROM,
@@ -67,6 +70,7 @@ function createBankingApp({ env, db, auth, storage, trustProxy, verifyAppCheck }
     postCashDeposit: cash.postCashDeposit, getCashRequests: cash.getCashRequests, cancelCashRequest: cash.cancelCashRequest,
     beginTransaction: transactions.begin,
     completeTransaction: transactions.complete,
+    beginTransactionLiveness: transactions.beginFace,
     completeTransactionWithFace: transactions.completeFace,
     getTransactionStatus: transactions.status,
     getTransactionActivity: transactions.activity,

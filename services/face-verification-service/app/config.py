@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,6 +17,9 @@ class Settings(BaseSettings):
     review_threshold: float = Field(ge=-1.0, le=1.0)
     api_key: SecretStr = Field(min_length=32)
     model_name: str = "buffalo_sc"
+    spoof_model_path: Path = Path("models/anti-spoof-mn3.onnx")
+    spoof_live_threshold: float = Field(default=0.80, gt=0.5, lt=1.0)
+    continuity_threshold: float = Field(default=0.50, gt=0, lt=1.0)
     max_image_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
     max_image_pixels: int = Field(default=4_000_000, gt=0)
     min_image_width: int = Field(default=160, gt=0)
