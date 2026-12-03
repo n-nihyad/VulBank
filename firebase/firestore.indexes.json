@@ -217,16 +217,58 @@
       ]
     },
     {
-      "collectionGroup": "accountEntries", "queryScope": "COLLECTION",
-      "fields": [{"fieldPath":"ownerId","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]
+      "collectionGroup": "accountEntries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ownerId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
+      ]
     },
     {
-      "collectionGroup": "accountEntries", "queryScope": "COLLECTION",
-      "fields": [{"fieldPath":"ownerId","order":"ASCENDING"},{"fieldPath":"accountId","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]
+      "collectionGroup": "accountEntries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ownerId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "accountId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
+      ]
     },
     {
-      "collectionGroup": "accountEntries", "queryScope": "COLLECTION",
-      "fields": [{"fieldPath":"ownerId","order":"ASCENDING"},{"fieldPath":"accountId","order":"ASCENDING"},{"fieldPath":"type","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]
+      "collectionGroup": "accountEntries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ownerId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "accountId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "type",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
+      ]
     },
     {
       "collectionGroup": "paymentOrders",
@@ -755,20 +797,6 @@
           "order": "DESCENDING"
         }
       ]
-    }
-  ],
-  "fieldOverrides": [
-    {
-      "collectionGroup": "livenessCaptures",
-      "fieldPath": "expiresAt",
-      "ttl": true,
-      "indexes": []
-    },
-    {
-      "collectionGroup": "phoneLivenessSessions",
-      "fieldPath": "expiresAt",
-      "ttl": true,
-      "indexes": []
     }
   ]
 }
