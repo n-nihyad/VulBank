@@ -1,0 +1,1260 @@
+{
+  "writes": [
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/utilityInvoices/2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "providerId": {
+            "stringValue": "EVNHCMC"
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO01E"
+          },
+          "period": {
+            "stringValue": "2026-11"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "customerName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "transactionId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceOrders/a1f30460c327269d30de91b60a758b56c1c0ea9201de37aa3ed67c4c88b2a586",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "service": {
+            "stringValue": "electricity"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "unitPrice": {
+            "integerValue": "380000"
+          },
+          "quantity": {
+            "integerValue": "1"
+          },
+          "option": {
+            "integerValue": "0"
+          },
+          "values": {
+            "mapValue": {
+              "fields": {
+                "provider": {
+                  "stringValue": "0"
+                },
+                "code": {
+                  "stringValue": "VBDEMO01E"
+                },
+                "providerId": {
+                  "stringValue": "EVNHCMC"
+                }
+              }
+            }
+          },
+          "invoiceId": {
+            "stringValue": "2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480"
+          },
+          "inventory": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "customerCode": {
+            "stringValue": "VBDEMO01E"
+          },
+          "customerName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "catalogVersion": {
+            "integerValue": "1"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "reference": {
+            "stringValue": "VB-A1F30460C327"
+          },
+          "requestHash": {
+            "stringValue": "1bcd4c16f2e01f555185024e4d800848bd5cdc8a3da98c8068333aab5e413482"
+          },
+          "expiresAt": {
+            "timestampValue": "2026-11-30T02:30:00.000Z"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "transactionId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "bookingCode": {
+            "stringValue": "ELECTRICITY-A1F30460C3"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/serviceOrders/45292c586613c463e6f6d47edc2e65aaa2077bfc5f9c88992a220dcad8eb55dd",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "service": {
+            "stringValue": "phone_topup"
+          },
+          "amount": {
+            "integerValue": "50000"
+          },
+          "unitPrice": {
+            "integerValue": "50000"
+          },
+          "quantity": {
+            "integerValue": "1"
+          },
+          "option": {
+            "integerValue": "0"
+          },
+          "values": {
+            "mapValue": {
+              "fields": {
+                "provider": {
+                  "stringValue": "0"
+                },
+                "phone": {
+                  "stringValue": "+84900000102"
+                },
+                "providerId": {
+                  "stringValue": "VIETTEL"
+                }
+              }
+            }
+          },
+          "invoiceId": {
+            "nullValue": null
+          },
+          "inventory": {
+            "arrayValue": {
+              "values": []
+            }
+          },
+          "customerCode": {
+            "stringValue": "+84900000102"
+          },
+          "customerName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "catalogVersion": {
+            "integerValue": "1"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "reference": {
+            "stringValue": "VB-45292C586613"
+          },
+          "requestHash": {
+            "stringValue": "dfcc396637bd2f4ecee7ce43a4179f73a66efde8586e78318e94626dab2cf0b1"
+          },
+          "expiresAt": {
+            "timestampValue": "2026-11-30T02:35:00.000Z"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "transactionId": {
+            "stringValue": "b80b195f231e11e7d6b721e8"
+          },
+          "bookingCode": {
+            "stringValue": "PHONE_TOPUP-45292C5866"
+          },
+          "paidAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/transactions/316322ccd3acdc54df082d15",
+        "fields": {
+          "transactionId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "type": {
+            "stringValue": "bill_payment"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000001"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "note": {
+            "stringValue": ""
+          },
+          "destinationAccountId": {
+            "nullValue": null
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "nullValue": null
+          },
+          "billerType": {
+            "stringValue": "electricity"
+          },
+          "billerCustomerCode": {
+            "stringValue": "VBDEMO01E"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "serviceOrderId": {
+            "stringValue": "a1f30460c327269d30de91b60a758b56c1c0ea9201de37aa3ed67c4c88b2a586"
+          },
+          "loanAccountId": {
+            "nullValue": null
+          },
+          "recipientIdentifier": {
+            "nullValue": null
+          },
+          "orderReference": {
+            "stringValue": "VB-A1F30460C327"
+          },
+          "sourceAccountNumber": {
+            "stringValue": "8100000001"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "sourceOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationOwnerId": {
+            "nullValue": null
+          },
+          "initiatedByUserId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "otpVerifiedAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          },
+          "completedAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/transactions/b80b195f231e11e7d6b721e8",
+        "fields": {
+          "transactionId": {
+            "stringValue": "b80b195f231e11e7d6b721e8"
+          },
+          "type": {
+            "stringValue": "topup"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000002"
+          },
+          "amount": {
+            "integerValue": "50000"
+          },
+          "note": {
+            "stringValue": ""
+          },
+          "destinationAccountId": {
+            "nullValue": null
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "nullValue": null
+          },
+          "billerType": {
+            "stringValue": "phone_topup"
+          },
+          "billerCustomerCode": {
+            "stringValue": "+84900000102"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "serviceOrderId": {
+            "stringValue": "45292c586613c463e6f6d47edc2e65aaa2077bfc5f9c88992a220dcad8eb55dd"
+          },
+          "loanAccountId": {
+            "nullValue": null
+          },
+          "recipientIdentifier": {
+            "nullValue": null
+          },
+          "orderReference": {
+            "stringValue": "VB-45292C586613"
+          },
+          "sourceAccountNumber": {
+            "stringValue": "8100000002"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "sourceOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationOwnerId": {
+            "nullValue": null
+          },
+          "initiatedByUserId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "otpVerifiedAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          },
+          "completedAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/transactions/e6dd9dc35ca5ea3879efc66c",
+        "fields": {
+          "transactionId": {
+            "stringValue": "e6dd9dc35ca5ea3879efc66c"
+          },
+          "type": {
+            "stringValue": "transfer"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000001"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "note": {
+            "stringValue": "Chuyển tiền demo"
+          },
+          "destinationAccountId": {
+            "stringValue": "8100000002"
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "stringValue": "8100000002"
+          },
+          "billerType": {
+            "nullValue": null
+          },
+          "billerCustomerCode": {
+            "nullValue": null
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "serviceOrderId": {
+            "nullValue": null
+          },
+          "loanAccountId": {
+            "nullValue": null
+          },
+          "recipientIdentifier": {
+            "nullValue": null
+          },
+          "destinationDisplayName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "sourceAccountNumber": {
+            "stringValue": "8100000001"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "sourceOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "initiatedByUserId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "otpVerifiedAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          },
+          "completedAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/transactions/e2bb2535e19d9791cd8e6a2b",
+        "fields": {
+          "transactionId": {
+            "stringValue": "e2bb2535e19d9791cd8e6a2b"
+          },
+          "type": {
+            "stringValue": "transfer"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000002"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "note": {
+            "stringValue": "Hoàn tiền demo"
+          },
+          "destinationAccountId": {
+            "stringValue": "8100000001"
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "stringValue": "8100000001"
+          },
+          "billerType": {
+            "nullValue": null
+          },
+          "billerCustomerCode": {
+            "nullValue": null
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "serviceOrderId": {
+            "nullValue": null
+          },
+          "loanAccountId": {
+            "nullValue": null
+          },
+          "recipientIdentifier": {
+            "nullValue": null
+          },
+          "destinationDisplayName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "sourceAccountNumber": {
+            "stringValue": "8100000002"
+          },
+          "currency": {
+            "stringValue": "VND"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "sourceOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "initiatedByUserId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "otpVerifiedAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          },
+          "createdAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          },
+          "completedAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountEntries/316322ccd3acdc54df082d15_source",
+        "fields": {
+          "type": {
+            "stringValue": "bill_payment"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000001"
+          },
+          "destinationAccountId": {
+            "nullValue": null
+          },
+          "sourceOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationOwnerId": {
+            "nullValue": null
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "nullValue": null
+          },
+          "billerType": {
+            "stringValue": "electricity"
+          },
+          "billerCustomerCode": {
+            "stringValue": "VBDEMO01E"
+          },
+          "note": {
+            "stringValue": ""
+          },
+          "transactionId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "ownerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "direction": {
+            "stringValue": "debit"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountEntries/b80b195f231e11e7d6b721e8_source",
+        "fields": {
+          "type": {
+            "stringValue": "topup"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "amount": {
+            "integerValue": "50000"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000002"
+          },
+          "destinationAccountId": {
+            "nullValue": null
+          },
+          "sourceOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationOwnerId": {
+            "nullValue": null
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "nullValue": null
+          },
+          "billerType": {
+            "stringValue": "phone_topup"
+          },
+          "billerCustomerCode": {
+            "stringValue": "+84900000102"
+          },
+          "note": {
+            "stringValue": ""
+          },
+          "transactionId": {
+            "stringValue": "b80b195f231e11e7d6b721e8"
+          },
+          "ownerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "direction": {
+            "stringValue": "debit"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountEntries/e6dd9dc35ca5ea3879efc66c_source",
+        "fields": {
+          "type": {
+            "stringValue": "transfer"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000001"
+          },
+          "destinationAccountId": {
+            "stringValue": "8100000002"
+          },
+          "sourceOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "stringValue": "8100000002"
+          },
+          "destinationDisplayName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "billerType": {
+            "nullValue": null
+          },
+          "billerCustomerCode": {
+            "nullValue": null
+          },
+          "note": {
+            "stringValue": "Chuyển tiền demo"
+          },
+          "transactionId": {
+            "stringValue": "e6dd9dc35ca5ea3879efc66c"
+          },
+          "ownerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "direction": {
+            "stringValue": "debit"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountEntries/e6dd9dc35ca5ea3879efc66c_destination",
+        "fields": {
+          "type": {
+            "stringValue": "transfer"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000001"
+          },
+          "destinationAccountId": {
+            "stringValue": "8100000002"
+          },
+          "sourceOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "stringValue": "8100000002"
+          },
+          "destinationDisplayName": {
+            "stringValue": "Trần Hoài Bình"
+          },
+          "billerType": {
+            "nullValue": null
+          },
+          "billerCustomerCode": {
+            "nullValue": null
+          },
+          "note": {
+            "stringValue": "Chuyển tiền demo"
+          },
+          "transactionId": {
+            "stringValue": "e6dd9dc35ca5ea3879efc66c"
+          },
+          "ownerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "direction": {
+            "stringValue": "credit"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountEntries/e2bb2535e19d9791cd8e6a2b_source",
+        "fields": {
+          "type": {
+            "stringValue": "transfer"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "createdAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000002"
+          },
+          "destinationAccountId": {
+            "stringValue": "8100000001"
+          },
+          "sourceOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "stringValue": "8100000001"
+          },
+          "destinationDisplayName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "billerType": {
+            "nullValue": null
+          },
+          "billerCustomerCode": {
+            "nullValue": null
+          },
+          "note": {
+            "stringValue": "Hoàn tiền demo"
+          },
+          "transactionId": {
+            "stringValue": "e2bb2535e19d9791cd8e6a2b"
+          },
+          "ownerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "direction": {
+            "stringValue": "debit"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/accountEntries/e2bb2535e19d9791cd8e6a2b_destination",
+        "fields": {
+          "type": {
+            "stringValue": "transfer"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "createdAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          },
+          "fundingMethod": {
+            "stringValue": "ledger"
+          },
+          "sourceAccountId": {
+            "stringValue": "8100000002"
+          },
+          "destinationAccountId": {
+            "stringValue": "8100000001"
+          },
+          "sourceOwnerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "destinationOwnerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "destinationBankName": {
+            "nullValue": null
+          },
+          "destinationAccountNumber": {
+            "stringValue": "8100000001"
+          },
+          "destinationDisplayName": {
+            "stringValue": "Nguyễn Minh An"
+          },
+          "billerType": {
+            "nullValue": null
+          },
+          "billerCustomerCode": {
+            "nullValue": null
+          },
+          "note": {
+            "stringValue": "Hoàn tiền demo"
+          },
+          "transactionId": {
+            "stringValue": "e2bb2535e19d9791cd8e6a2b"
+          },
+          "ownerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "direction": {
+            "stringValue": "credit"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bills/316322ccd3acdc54df082d15",
+        "fields": {
+          "billId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "customerId": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "billerType": {
+            "stringValue": "electricity"
+          },
+          "billerCustomerCode": {
+            "stringValue": "VBDEMO01E"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "relatedTransactionId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/bills/b80b195f231e11e7d6b721e8",
+        "fields": {
+          "billId": {
+            "stringValue": "b80b195f231e11e7d6b721e8"
+          },
+          "customerId": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "billerType": {
+            "stringValue": "phone_topup"
+          },
+          "billerCustomerCode": {
+            "stringValue": "+84900000102"
+          },
+          "amount": {
+            "integerValue": "50000"
+          },
+          "relatedTransactionId": {
+            "stringValue": "b80b195f231e11e7d6b721e8"
+          },
+          "status": {
+            "stringValue": "paid"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/a72515bf562352059855364764b78d962eae99d9081ff3a678528fa41112236c",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "kind": {
+            "stringValue": "money_sent"
+          },
+          "amount": {
+            "integerValue": "380000"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "transactionId": {
+            "stringValue": "316322ccd3acdc54df082d15"
+          },
+          "transactionType": {
+            "stringValue": "bill_payment"
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/7448b95f8ebbdeb9e864fb5b2f724d4540a581241892bfcc8e229a46ac33be29",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "kind": {
+            "stringValue": "money_sent"
+          },
+          "amount": {
+            "integerValue": "50000"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "transactionId": {
+            "stringValue": "b80b195f231e11e7d6b721e8"
+          },
+          "transactionType": {
+            "stringValue": "topup"
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/e740224192b13f8c3639826975068e3662d15ca739151294d11e7104d5b75eb7",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "kind": {
+            "stringValue": "money_sent"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "transactionId": {
+            "stringValue": "e6dd9dc35ca5ea3879efc66c"
+          },
+          "transactionType": {
+            "stringValue": "transfer"
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/cd76e76bbe64da2e4c986067604b4420cf1731d6d53ba3785ebdf670fb32b8d5",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "kind": {
+            "stringValue": "money_received"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "transactionId": {
+            "stringValue": "e6dd9dc35ca5ea3879efc66c"
+          },
+          "transactionType": {
+            "stringValue": "transfer"
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:10:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/970d47f2ccb47493730e38080f4c6aa2b8450f5e17ea064470f6d8657b60620a",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "kind": {
+            "stringValue": "money_sent"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "accountId": {
+            "stringValue": "8100000002"
+          },
+          "transactionId": {
+            "stringValue": "e2bb2535e19d9791cd8e6a2b"
+          },
+          "transactionType": {
+            "stringValue": "transfer"
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "createdAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/notifications/ec3de563cffd173350fead49e55ed817c70ffb0684742e4754a49396996647c4",
+        "fields": {
+          "uid": {
+            "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
+          },
+          "kind": {
+            "stringValue": "money_received"
+          },
+          "amount": {
+            "integerValue": "125000"
+          },
+          "accountId": {
+            "stringValue": "8100000001"
+          },
+          "transactionId": {
+            "stringValue": "e2bb2535e19d9791cd8e6a2b"
+          },
+          "transactionType": {
+            "stringValue": "transfer"
+          },
+          "read": {
+            "booleanValue": false
+          },
+          "createdAt": {
+            "timestampValue": "2026-12-01T03:00:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    },
+    {
+      "update": {
+        "name": "projects/vulbank/databases/(default)/documents/topups/b80b195f231e11e7d6b721e8",
+        "fields": {
+          "uid": {
+            "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
+          },
+          "phone": {
+            "stringValue": "+84900000102"
+          },
+          "providerId": {
+            "stringValue": "VIETTEL"
+          },
+          "amount": {
+            "integerValue": "50000"
+          },
+          "status": {
+            "stringValue": "completed"
+          },
+          "environment": {
+            "stringValue": "demo"
+          },
+          "createdAt": {
+            "timestampValue": "2026-11-30T02:05:00.000Z"
+          }
+        }
+      },
+      "currentDocument": {
+        "exists": false
+      }
+    }
+  ]
+}

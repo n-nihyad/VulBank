@@ -1,20 +1,16 @@
 {
-  "description": "Dữ liệu VulBank để nhập thủ công vào Firestore cloud.",
-  "generatedAt": "2026-11-29T04:01:18.587Z",
+  "description": "Dữ liệu VulBank cho dự án Firebase thử nghiệm riêng.",
+  "generatedAt": "2026-12-03T15:04:30.045Z",
   "timeZone": "Asia/Ho_Chi_Minh",
   "instructions": [
-    "Đọc HUONG_DAN_IMPORT.md trong cùng thư mục trước khi nhập.",
-    "Đã điền 6 UID thật theo HUONG_DAN_IMPORT.md. Kiểm tra UID/email khớp Firebase Authentication trước khi nhập.",
-    "Email trong users phải khớp Authentication. Email .test chỉ dùng đăng nhập thử, không nhận thư.",
-    "Chỉ collections là dữ liệu Firestore. authentication và scenarios là thông tin tham chiếu.",
-    "Trong Console, {$timestamp: ISO_DATE} biểu diễn Timestamp. Các file *.commit.json đã dùng timestampValue đúng kiểu REST.",
-    "Dán các file 01, 02, 03 vào API Explorer documents.commit. Project vulbank và 6 UID thật đã được điền sẵn.",
-    "Mỗi commit chỉ tạo document chưa tồn tại. Khi trùng, toàn bộ nhóm không được ghi; kiểm tra dữ liệu cũ trước khi bỏ write bị trùng.",
-    "Không cần tạo seedManifests.",
-    "Kỳ hóa đơn cố định 2026-11, ngày đặt dịch vụ 01–03/12/2026. Đổi kỳ/ngày cần đổi ID hash tương ứng.",
-    "Số dư là tiền demo ban đầu, có accountAudits. eKYC và Smart OTP thực hiện qua app.",
-    "Khách đăng ký ảnh gốc hợp lệ qua app để hoàn tất xác minh trước khi sử dụng chức năng tài chính. Ảnh gốc không có bước duyệt ban đầu; nhân viên chỉ đối chiếu ảnh mới cho giao dịch lớn.",
-    "Nạp tiền do nhân viên ghi nhận sau khi nhận tiền mặt, dùng mã chứng từ giấy duy nhất. Không tạo sẵn giao dịch nạp tiền, chứng từ hay audit nạp tiền trong dữ liệu khởi tạo."
+    "Xem mục Chạy local ở README.md gốc. Tạo tài khoản Firebase Authentication với UID và email đúng theo trường authentication.",
+    "Nhập 01-base, 02-services, 03-scenarios và 04-history theo thứ tự trong dự án thử nghiệm. Trong bản dùng để nhập, thay projects/vulbank/ bằng projects/<ID_DỰ_ÁN_THỬ_NGHIỆM>/. Mỗi nhóm chỉ tạo tài liệu mới.",
+    "collections và historyCollections là dữ liệu Firestore. authentication, scenarios và referenceImage là thông tin thiết lập hoặc kết quả mong đợi.",
+    "Trong JSON tổng hợp, {$timestamp: ISO_DATE} là Timestamp Firestore. Các file *.commit.json đã dùng timestampValue.",
+    "Số dư accounts là số dư sau lịch sử mẫu. accountAudits giữ số dư lúc mở. Lịch sử mẫu sử dụng nghiệp vụ hiện hành với dữ liệu thử nghiệm.",
+    "Thiết lập PIN qua ứng dụng. Nhập mật khẩu riêng cho Firebase Auth ở môi trường thử nghiệm. Bộ dữ liệu không chứa mật khẩu, PIN hay token.",
+    "Các hồ sơ seed bắt đầu ở trạng thái eKYC pending. Mẫu ảnh tổng hợp là thiết lập tùy chọn để kiểm tra đọc ảnh. Luồng camera thành công dùng hồ sơ đăng ký tại quầy với người thử nghiệm.",
+    "Mã điện, nước trong seed áp dụng cho kỳ 2026-12 theo UTC+7. Kỳ tháng khác có ID hóa đơn khác."
   ],
   "authentication": [
     {
@@ -91,9 +87,8 @@
         },
         "searchName": "nguyen minh an",
         "disabled": false,
-        "ekycPhotoPath": null,
-        "ekycOriginalPhotoPath": null,
-        "ekycReferencePhotoPath": null
+        "ekycReferencePhotoPath": null,
+        "openingAccountId": "8100000001"
       },
       "VcRhRNwtqaNGaSzoRWXblevVS4h1": {
         "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
@@ -115,9 +110,8 @@
         },
         "searchName": "tran hoai binh",
         "disabled": false,
-        "ekycPhotoPath": null,
-        "ekycOriginalPhotoPath": null,
-        "ekycReferencePhotoPath": null
+        "ekycReferencePhotoPath": null,
+        "openingAccountId": "8100000002"
       },
       "0slVUwRosnfDby9wtTXlsn8Mu7n2": {
         "uid": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
@@ -139,9 +133,8 @@
         },
         "searchName": "le ngoc chi",
         "disabled": false,
-        "ekycPhotoPath": null,
-        "ekycOriginalPhotoPath": null,
-        "ekycReferencePhotoPath": null
+        "ekycReferencePhotoPath": null,
+        "openingAccountId": "8100000003"
       },
       "mD61XuT2dPPauFiienibloElv0K3": {
         "uid": "mD61XuT2dPPauFiienibloElv0K3",
@@ -163,9 +156,8 @@
         },
         "searchName": "pham quoc dung",
         "disabled": false,
-        "ekycPhotoPath": null,
-        "ekycOriginalPhotoPath": null,
-        "ekycReferencePhotoPath": null
+        "ekycReferencePhotoPath": null,
+        "openingAccountId": "8100000004"
       },
       "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2": {
         "uid": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
@@ -187,9 +179,8 @@
         },
         "searchName": "vo thanh ha",
         "disabled": false,
-        "ekycPhotoPath": null,
-        "ekycOriginalPhotoPath": null,
-        "ekycReferencePhotoPath": null
+        "ekycReferencePhotoPath": null,
+        "openingAccountId": "8100000005"
       }
     },
     "accounts": {
@@ -206,7 +197,9 @@
           "$timestamp": "2026-11-29T04:01:18.587Z"
         },
         "seedId": "cloud-demo-v1",
-        "environment": "demo"
+        "environment": "demo",
+        "nickname": "Thanh toán demo",
+        "defaultAccount": true
       },
       "8200000001": {
         "type": "saving",
@@ -249,7 +242,7 @@
       },
       "8100000002": {
         "type": "checking",
-        "balance": 12000000,
+        "balance": 12500000,
         "currency": "VND",
         "status": "active",
         "accountId": "8100000002",
@@ -260,7 +253,9 @@
           "$timestamp": "2026-11-29T04:01:18.587Z"
         },
         "seedId": "cloud-demo-v1",
-        "environment": "demo"
+        "environment": "demo",
+        "nickname": "Thanh toán demo",
+        "defaultAccount": true
       },
       "8200000002": {
         "type": "saving",
@@ -291,11 +286,13 @@
           "$timestamp": "2026-11-29T04:01:18.587Z"
         },
         "seedId": "cloud-demo-v1",
-        "environment": "demo"
+        "environment": "demo",
+        "nickname": "Thanh toán demo",
+        "defaultAccount": true
       },
       "8100000004": {
         "type": "checking",
-        "balance": 500000,
+        "balance": 650000,
         "currency": "VND",
         "status": "active",
         "accountId": "8100000004",
@@ -306,7 +303,9 @@
           "$timestamp": "2026-11-29T04:01:18.587Z"
         },
         "seedId": "cloud-demo-v1",
-        "environment": "demo"
+        "environment": "demo",
+        "nickname": "Thanh toán demo",
+        "defaultAccount": true
       },
       "8100000005": {
         "type": "checking",
@@ -321,7 +320,9 @@
           "$timestamp": "2026-11-29T04:01:18.587Z"
         },
         "seedId": "cloud-demo-v1",
-        "environment": "demo"
+        "environment": "demo",
+        "nickname": "Thanh toán demo",
+        "defaultAccount": true
       },
       "8400000005": {
         "accountId": "8400000005",
@@ -397,7 +398,7 @@
         "action": "account_opened",
         "accountId": "8100000001",
         "customerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
-        "initialBalance": 30000000,
+        "initialBalance": 30380000,
         "officerId": "YK104DzrHZYtw6lw2jk8BBcazB12",
         "seedId": "cloud-demo-v1",
         "reason": "Initial demo balance; no real funds",
@@ -436,7 +437,7 @@
         "action": "account_opened",
         "accountId": "8100000002",
         "customerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
-        "initialBalance": 12000000,
+        "initialBalance": 12550000,
         "officerId": "YK104DzrHZYtw6lw2jk8BBcazB12",
         "seedId": "cloud-demo-v1",
         "reason": "Initial demo balance; no real funds",
@@ -475,7 +476,7 @@
         "action": "account_opened",
         "accountId": "8100000004",
         "customerId": "mD61XuT2dPPauFiienibloElv0K3",
-        "initialBalance": 500000,
+        "initialBalance": 650000,
         "officerId": "YK104DzrHZYtw6lw2jk8BBcazB12",
         "seedId": "cloud-demo-v1",
         "reason": "Initial demo balance; no real funds",
@@ -879,420 +880,420 @@
       }
     },
     "utilityInvoices": {
-      "2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480": {
+      "47306e51f809b7530c20696e89e57c9959e2df74609a75d7d7c3476737b8021b": {
         "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBDEMO01E",
         "customerName": "Nguyễn Minh An",
         "amount": 370000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "38ab46dfb797563708afb9d110201c5229ef0682668dcbe62f12fb2fc3d288af": {
+      "acdfc48a591a75f601e2511621acc9bbbd311f40784a4797af930d4ff3f935d0": {
         "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBPAID01E",
         "customerName": "Nguyễn Minh An",
         "amount": 370000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "31bf88273993d4803d2c4916c0b7ba2f1092fec90d7ce16ba8930ff6d433e7e2": {
+      "0c11c16c7d1409a09882477fd34dbcf6d10a249fdea41ed72d212b74df743461": {
         "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBDEMO01W",
         "customerName": "Nguyễn Minh An",
         "amount": 190000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "4d33c9eb2b4ea715837b560eb9a5fcbee15a2520e086439e6a684335eb347c0d": {
+      "f0583d3187d9aac2f0888dcfa442df2fa6e3f1e45bcd2eefff915ed64450801e": {
         "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBPAID01W",
         "customerName": "Nguyễn Minh An",
         "amount": 190000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "27fbd1700c3374b924d28fb1138b9379615e755197debd8b4c9ba741fe334a38": {
+      "8b9839669a21bfbfd4c5a5964d3ccd26f15ab28297cd68ebfcf85bb4fc8a04c8": {
         "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBDEMO02E",
         "customerName": "Trần Hoài Bình",
         "amount": 380000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "06342d779093a9664d076d2575148558e8283b5f71287481073069af854ead5c": {
+      "b706ce0a71429691ecd92f9823045abbce5889eed85d420378e7ce5715660d7c": {
         "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBPAID02E",
         "customerName": "Trần Hoài Bình",
         "amount": 380000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "952edb616277cf573f0d61afa3b92659ad04106c34b7a579788d210fbb88994f": {
+      "1e4ab62f008b3c9ba0327603c12a2fce0ccf8c0e1a94d594d2e3e15107e2c0c9": {
         "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBDEMO02W",
         "customerName": "Trần Hoài Bình",
         "amount": 195000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "0bf0998fdc775333f8fe8ab0a95716e391eb28df3b03e10246b1af2a5a58b9e5": {
+      "e9f532d0853571237d88bf6f5c9c1ffa3f068a75413462247f15eb240d178a39": {
         "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBPAID02W",
         "customerName": "Trần Hoài Bình",
         "amount": 195000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "4e48043fbf17a20d7069ba8741e460bf0f0c1df8316409d836bca63e5ccce4c8": {
+      "647bee1bd71c4201d9b1eb92dcc8a04585653016f5687b11b4a3b471c1768eff": {
         "uid": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBDEMO03E",
         "customerName": "Lê Ngọc Chi",
         "amount": 390000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "8af8a6c865121ff5b256e6efd0ab4736dca117528354bf7b4cc79dc5a94b2e05": {
+      "58f0525747464b7450d81d2c16322deef7e35cac8f532211c1d14061feae146b": {
         "uid": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBPAID03E",
         "customerName": "Lê Ngọc Chi",
         "amount": 390000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "edd4a99a3bd679bfd0f8218a24e669badd6c857f1b83dc1c966131270eeeb91c": {
+      "73a0e46165c3bcbdd982f9859f9fc629ea03d6f565400622854cb203e47fe1b1": {
         "uid": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBDEMO03W",
         "customerName": "Lê Ngọc Chi",
         "amount": 200000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "7fa24b902453930a8b76ac07beb940068d6632cc4ac9795a84a429d93c14b19a": {
+      "605afed6e5e6e100b3ceba400471acb01bc411061f68dc8ca7cb748966bbe0c3": {
         "uid": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBPAID03W",
         "customerName": "Lê Ngọc Chi",
         "amount": 200000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "682a26042a835816e5fbb61ad1beca7e33d8c059d06825a872f1af1efb8678e2": {
+      "2716190283b6474f7e668f25478bd5dc44d8b7398c128d27bc41e1dd5a9005b1": {
         "uid": "mD61XuT2dPPauFiienibloElv0K3",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBDEMO04E",
         "customerName": "Phạm Quốc Dũng",
         "amount": 400000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "0b4fb8b284758dae16ebff3d742bafef2e5f214eb8509499072f46271d58da58": {
+      "749e3641ef9dafec040a9477a51bc9582e7b75dbeed41d240027370a3975d3e2": {
         "uid": "mD61XuT2dPPauFiienibloElv0K3",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBPAID04E",
         "customerName": "Phạm Quốc Dũng",
         "amount": 400000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "9a2298ffddd77c986ba6b504e9782530b0d12b980f0f1134b67a1645b95b64f1": {
+      "c0e3bfd2ed2378bf86c20e78ecbc45b1e3f5b5f6d20f6735df2307007e36d92d": {
         "uid": "mD61XuT2dPPauFiienibloElv0K3",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBDEMO04W",
         "customerName": "Phạm Quốc Dũng",
         "amount": 205000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "f2467702984ca09348306ba6b935e909875502983d8981bca2360af9729c1c51": {
+      "53505316e9583e80e71c180f95c32f273cb5b3bf4d828417237d21e9559c1742": {
         "uid": "mD61XuT2dPPauFiienibloElv0K3",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBPAID04W",
         "customerName": "Phạm Quốc Dũng",
         "amount": 205000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "1453e66edcc379d75048ccaa64ded0718cd0f81abc7471e086e93e2b048b07d5": {
+      "6ff4732a53e9870062aa039ad2e0f1925d57f03bffd80bf2dd14d5ab1f9bd465": {
         "uid": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBDEMO05E",
         "customerName": "Võ Thanh Hà",
         "amount": 410000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "76d4ad25e6c0ab1e725df3c83c6956b6ec0769e66cfdcb22c2946a3f671a77a2": {
+      "6fa45288f2cbde82c32483d508b3644bef6d190ee40c848f8635d7700c0c7304": {
         "uid": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
         "service": "electricity",
         "providerId": "EVNHCMC",
         "customerCode": "VBPAID05E",
         "customerName": "Võ Thanh Hà",
         "amount": 410000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "9fbd0f490bd26e4b0b22dcbe7ca899481ea991a3ea113749c03eee6c8acc1c43": {
+      "68647431db38429599f01d5706b77094549ee8a21615babd14b3387ae9d5ba02": {
         "uid": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBDEMO05W",
         "customerName": "Võ Thanh Hà",
         "amount": 210000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "unpaid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "seedId": "cloud-demo-v1",
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "ed9b3af68d25c723a9e771ef50e10cfe594b1e941ce758c939fc750393d52731": {
+      "ac9be8ad8d9b27e6216e75f75db97298914b995970fc8d476c9d3ba317b411a1": {
         "uid": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
         "service": "water",
         "providerId": "SAWACO",
         "customerCode": "VBPAID05W",
         "customerName": "Võ Thanh Hà",
         "amount": 210000,
-        "period": "2026-11",
+        "period": "2026-12",
         "status": "paid",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-11-30T17:00:00.000Z"
         },
         "dueAt": {
-          "$timestamp": "2026-12-06T04:01:18.587Z"
+          "$timestamp": "2026-12-20T16:59:59.000Z"
         },
         "paidAt": {
-          "$timestamp": "2026-11-29T04:00:18.587Z"
+          "$timestamp": "2026-12-02T02:00:00.000Z"
         },
         "settlementSource": "demo_provider_prior_payment",
         "seedId": "cloud-demo-v1",
@@ -1334,7 +1335,7 @@
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "dda4ba467b2b9c616b7a4a051c215c908987e1a99850b3ea17a0b3e1f38271d9": {
+      "c2dadc3ded032ee2d3d8778fb35fe319d6231968c5a955f34875f040a84c5e39": {
         "service": "movie",
         "itemId": "SHOW1730",
         "sold": 2,
@@ -1348,7 +1349,7 @@
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "e2a5386349ee043d27714400505553f1833473835a268f0f0f9ab62f46a22680": {
+      "7d59348df406c232580af21fb054b09cc83f4ddd2e8a76c9ce282273118cd5ee": {
         "service": "flight",
         "itemId": "VB101",
         "sold": 49,
@@ -1359,7 +1360,7 @@
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "b28ed19ccad8aeb7afba221d8b95d4068d2343caf1120b5cdbc8486eb6834208": {
+      "1a23b3e63cec982ea1173c62eba0ae7218472e402b5b6c60e15af3925e21e377": {
         "service": "flight",
         "itemId": "VB102",
         "sold": 50,
@@ -1370,7 +1371,7 @@
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "0a7a42067af7834452f13b15930d468179f37135e023a9889c5d9bee342850c6": {
+      "fce28cb321a5c87f50529445e679eebee77f71a258de2b37d3940ba230e1aa53": {
         "service": "hotel",
         "itemId": "HOTEL1",
         "sold": 9,
@@ -1381,7 +1382,7 @@
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "395f2b68b4c5996647f785be5c8fa1063144c0de9addce513d6967eb8bdfaa93": {
+      "ac76fb87e0f9cd60a9d52c11a3cc21fa0921a20ef39fb1154a5c9aeca8bae27f": {
         "service": "hotel",
         "itemId": "HOTEL1",
         "sold": 9,
@@ -1392,7 +1393,7 @@
         "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "df93a5e92e768a6be1582b176b7655811e7f0a9c7e20f11f3c56f624b2d54fe7": {
+      "11174eb4ad70939f0ae23abc3b54277fc645d23c8fd368ccfce072fc6f33fe1c": {
         "service": "hotel",
         "itemId": "HOTEL2",
         "sold": 10,
@@ -1405,97 +1406,64 @@
       }
     },
     "notifications": {
-      "f58e325b69924bc186f04a650e199cf9a69825cb89cda7cb309629007fd077c3": {
+      "255bca170fdbe83fbb7b2ee4eb4bb02db0d8ea2a64cb7d337d3973d4a03d77b0": {
         "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
         "kind": "profile_ready",
-        "reason": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ.",
+        "reason": "Hồ sơ thử nghiệm đã sẵn sàng.",
         "read": false,
         "accountId": "8100000001",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-12-01T02:30:00.000Z"
         },
         "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "a77d3ddecbbe52b1d9b44ca3f8164a90f6bfc003a4b136e7948135942cfd353f": {
+      "602ed7a0d7efe7f51a8139d45c7e0687ab679b0eb9313bd3dfce7dc26343159c": {
         "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
         "kind": "profile_ready",
-        "reason": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ.",
+        "reason": "Hồ sơ thử nghiệm đã sẵn sàng.",
         "read": true,
         "accountId": "8100000002",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-12-01T02:30:00.000Z"
         },
         "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "ac8167fccfa2c6f22d7faf4783c7223c9d2aed535a580b23df33e47e4cdc454c": {
+      "c07beb10209758cff6cc17565c97833d3fb514cdda854ce2f8b850af36e7f062": {
         "uid": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
         "kind": "profile_ready",
-        "reason": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ.",
+        "reason": "Hồ sơ thử nghiệm đã sẵn sàng.",
         "read": false,
         "accountId": "8100000003",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-12-01T02:30:00.000Z"
         },
         "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "d184dcd89611bc5f67a9106c43c5ea9197e79a530f77a4676f01cb05e3ce44e4": {
+      "f27bff0fe6d81e511577ecf395d53ebbf7b2f193f729d6b99c57fed8c9606b3a": {
         "uid": "mD61XuT2dPPauFiienibloElv0K3",
         "kind": "profile_ready",
-        "reason": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ.",
+        "reason": "Hồ sơ thử nghiệm đã sẵn sàng.",
         "read": false,
         "accountId": "8100000004",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-12-01T02:30:00.000Z"
         },
         "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       },
-      "93c226c7dd9303805b05d0b94aef040ac814497ac80ccce80a1e41a2c0084a4a": {
+      "5e550f943e2547769b65964ad3eed39ab80b63c469f7448a997c54af3a1fc64b": {
         "uid": "jdbUE92oXpa2ZSHFm7lwW8fpCHQ2",
         "kind": "profile_ready",
-        "reason": "Hồ sơ đã sẵn sàng. Bạn có thể bắt đầu sử dụng các dịch vụ.",
+        "reason": "Hồ sơ thử nghiệm đã sẵn sàng.",
         "read": false,
         "accountId": "8100000005",
         "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
+          "$timestamp": "2026-12-01T02:30:00.000Z"
         },
         "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
-        "environment": "demo"
-      }
-    },
-    "editRequests": {
-      "seed-cloud-demo-v1-features-v1-phone-2": {
-        "customerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
-        "fieldsRequested": {
-          "phone": "+84900000202"
-        },
-        "status": "open",
-        "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
-        },
-        "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
-        "environment": "demo"
-      },
-      "seed-cloud-demo-v1-features-v1-phone-3": {
-        "customerId": "0slVUwRosnfDby9wtTXlsn8Mu7n2",
-        "fieldsRequested": {
-          "phone": "+84900000203"
-        },
-        "status": "open",
-        "createdAt": {
-          "$timestamp": "2026-11-29T04:01:18.587Z"
-        },
-        "seedId": "cloud-demo-v1",
-        "scenarioId": "cloud-demo-v1-features-v1",
         "environment": "demo"
       }
     },
@@ -1510,9 +1478,9 @@
   },
   "scenarios": {
     "scenarioId": "cloud-demo-v1-features-v1",
-    "initializedAtMillis": 1795924878587,
+    "initializedAtMillis": 1796310270045,
     "timeZone": "Asia/Ho_Chi_Minh",
-    "period": "2026-11",
+    "period": "2026-12",
     "invoices": [
       {
         "email": "kh1@vb.test",
@@ -1522,8 +1490,8 @@
         "customerCode": "VBDEMO01E",
         "amount": 370000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480"
+        "period": "2026-12",
+        "invoiceId": "47306e51f809b7530c20696e89e57c9959e2df74609a75d7d7c3476737b8021b"
       },
       {
         "email": "kh1@vb.test",
@@ -1533,8 +1501,8 @@
         "customerCode": "VBPAID01E",
         "amount": 370000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "38ab46dfb797563708afb9d110201c5229ef0682668dcbe62f12fb2fc3d288af"
+        "period": "2026-12",
+        "invoiceId": "acdfc48a591a75f601e2511621acc9bbbd311f40784a4797af930d4ff3f935d0"
       },
       {
         "email": "kh1@vb.test",
@@ -1544,8 +1512,8 @@
         "customerCode": "VBDEMO01W",
         "amount": 190000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "31bf88273993d4803d2c4916c0b7ba2f1092fec90d7ce16ba8930ff6d433e7e2"
+        "period": "2026-12",
+        "invoiceId": "0c11c16c7d1409a09882477fd34dbcf6d10a249fdea41ed72d212b74df743461"
       },
       {
         "email": "kh1@vb.test",
@@ -1555,8 +1523,8 @@
         "customerCode": "VBPAID01W",
         "amount": 190000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "4d33c9eb2b4ea715837b560eb9a5fcbee15a2520e086439e6a684335eb347c0d"
+        "period": "2026-12",
+        "invoiceId": "f0583d3187d9aac2f0888dcfa442df2fa6e3f1e45bcd2eefff915ed64450801e"
       },
       {
         "email": "kh2@vb.test",
@@ -1566,8 +1534,8 @@
         "customerCode": "VBDEMO02E",
         "amount": 380000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "27fbd1700c3374b924d28fb1138b9379615e755197debd8b4c9ba741fe334a38"
+        "period": "2026-12",
+        "invoiceId": "8b9839669a21bfbfd4c5a5964d3ccd26f15ab28297cd68ebfcf85bb4fc8a04c8"
       },
       {
         "email": "kh2@vb.test",
@@ -1577,8 +1545,8 @@
         "customerCode": "VBPAID02E",
         "amount": 380000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "06342d779093a9664d076d2575148558e8283b5f71287481073069af854ead5c"
+        "period": "2026-12",
+        "invoiceId": "b706ce0a71429691ecd92f9823045abbce5889eed85d420378e7ce5715660d7c"
       },
       {
         "email": "kh2@vb.test",
@@ -1588,8 +1556,8 @@
         "customerCode": "VBDEMO02W",
         "amount": 195000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "952edb616277cf573f0d61afa3b92659ad04106c34b7a579788d210fbb88994f"
+        "period": "2026-12",
+        "invoiceId": "1e4ab62f008b3c9ba0327603c12a2fce0ccf8c0e1a94d594d2e3e15107e2c0c9"
       },
       {
         "email": "kh2@vb.test",
@@ -1599,8 +1567,8 @@
         "customerCode": "VBPAID02W",
         "amount": 195000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "0bf0998fdc775333f8fe8ab0a95716e391eb28df3b03e10246b1af2a5a58b9e5"
+        "period": "2026-12",
+        "invoiceId": "e9f532d0853571237d88bf6f5c9c1ffa3f068a75413462247f15eb240d178a39"
       },
       {
         "email": "kh3@vb.test",
@@ -1610,8 +1578,8 @@
         "customerCode": "VBDEMO03E",
         "amount": 390000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "4e48043fbf17a20d7069ba8741e460bf0f0c1df8316409d836bca63e5ccce4c8"
+        "period": "2026-12",
+        "invoiceId": "647bee1bd71c4201d9b1eb92dcc8a04585653016f5687b11b4a3b471c1768eff"
       },
       {
         "email": "kh3@vb.test",
@@ -1621,8 +1589,8 @@
         "customerCode": "VBPAID03E",
         "amount": 390000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "8af8a6c865121ff5b256e6efd0ab4736dca117528354bf7b4cc79dc5a94b2e05"
+        "period": "2026-12",
+        "invoiceId": "58f0525747464b7450d81d2c16322deef7e35cac8f532211c1d14061feae146b"
       },
       {
         "email": "kh3@vb.test",
@@ -1632,8 +1600,8 @@
         "customerCode": "VBDEMO03W",
         "amount": 200000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "edd4a99a3bd679bfd0f8218a24e669badd6c857f1b83dc1c966131270eeeb91c"
+        "period": "2026-12",
+        "invoiceId": "73a0e46165c3bcbdd982f9859f9fc629ea03d6f565400622854cb203e47fe1b1"
       },
       {
         "email": "kh3@vb.test",
@@ -1643,8 +1611,8 @@
         "customerCode": "VBPAID03W",
         "amount": 200000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "7fa24b902453930a8b76ac07beb940068d6632cc4ac9795a84a429d93c14b19a"
+        "period": "2026-12",
+        "invoiceId": "605afed6e5e6e100b3ceba400471acb01bc411061f68dc8ca7cb748966bbe0c3"
       },
       {
         "email": "kh4@vb.test",
@@ -1654,8 +1622,8 @@
         "customerCode": "VBDEMO04E",
         "amount": 400000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "682a26042a835816e5fbb61ad1beca7e33d8c059d06825a872f1af1efb8678e2"
+        "period": "2026-12",
+        "invoiceId": "2716190283b6474f7e668f25478bd5dc44d8b7398c128d27bc41e1dd5a9005b1"
       },
       {
         "email": "kh4@vb.test",
@@ -1665,8 +1633,8 @@
         "customerCode": "VBPAID04E",
         "amount": 400000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "0b4fb8b284758dae16ebff3d742bafef2e5f214eb8509499072f46271d58da58"
+        "period": "2026-12",
+        "invoiceId": "749e3641ef9dafec040a9477a51bc9582e7b75dbeed41d240027370a3975d3e2"
       },
       {
         "email": "kh4@vb.test",
@@ -1676,8 +1644,8 @@
         "customerCode": "VBDEMO04W",
         "amount": 205000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "9a2298ffddd77c986ba6b504e9782530b0d12b980f0f1134b67a1645b95b64f1"
+        "period": "2026-12",
+        "invoiceId": "c0e3bfd2ed2378bf86c20e78ecbc45b1e3f5b5f6d20f6735df2307007e36d92d"
       },
       {
         "email": "kh4@vb.test",
@@ -1687,8 +1655,8 @@
         "customerCode": "VBPAID04W",
         "amount": 205000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "f2467702984ca09348306ba6b935e909875502983d8981bca2360af9729c1c51"
+        "period": "2026-12",
+        "invoiceId": "53505316e9583e80e71c180f95c32f273cb5b3bf4d828417237d21e9559c1742"
       },
       {
         "email": "kh5@vb.test",
@@ -1698,8 +1666,8 @@
         "customerCode": "VBDEMO05E",
         "amount": 410000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "1453e66edcc379d75048ccaa64ded0718cd0f81abc7471e086e93e2b048b07d5"
+        "period": "2026-12",
+        "invoiceId": "6ff4732a53e9870062aa039ad2e0f1925d57f03bffd80bf2dd14d5ab1f9bd465"
       },
       {
         "email": "kh5@vb.test",
@@ -1709,8 +1677,8 @@
         "customerCode": "VBPAID05E",
         "amount": 410000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "76d4ad25e6c0ab1e725df3c83c6956b6ec0769e66cfdcb22c2946a3f671a77a2"
+        "period": "2026-12",
+        "invoiceId": "6fa45288f2cbde82c32483d508b3644bef6d190ee40c848f8635d7700c0c7304"
       },
       {
         "email": "kh5@vb.test",
@@ -1720,8 +1688,8 @@
         "customerCode": "VBDEMO05W",
         "amount": 210000,
         "status": "unpaid",
-        "period": "2026-11",
-        "invoiceId": "9fbd0f490bd26e4b0b22dcbe7ca899481ea991a3ea113749c03eee6c8acc1c43"
+        "period": "2026-12",
+        "invoiceId": "68647431db38429599f01d5706b77094549ee8a21615babd14b3387ae9d5ba02"
       },
       {
         "email": "kh5@vb.test",
@@ -1731,8 +1699,8 @@
         "customerCode": "VBPAID05W",
         "amount": 210000,
         "status": "paid",
-        "period": "2026-11",
-        "invoiceId": "ed9b3af68d25c723a9e771ef50e10cfe594b1e941ce758c939fc750393d52731"
+        "period": "2026-12",
+        "invoiceId": "ac9be8ad8d9b27e6216e75f75db97298914b995970fc8d476c9d3ba317b411a1"
       }
     ],
     "recipients": [
@@ -1772,20 +1740,6 @@
         "qrPayload": "vulbank://pay?bank=VULBANK&account=8100000005"
       }
     ],
-    "requests": [
-      {
-        "requestId": "seed-cloud-demo-v1-features-v1-phone-2",
-        "email": "kh2@vb.test",
-        "phone": "+84900000202",
-        "suggestedDecision": "approve"
-      },
-      {
-        "requestId": "seed-cloud-demo-v1-features-v1-phone-3",
-        "email": "kh3@vb.test",
-        "phone": "+84900000203",
-        "suggestedDecision": "reject"
-      }
-    ],
     "accountStates": [
       {
         "email": "kh5@vb.test",
@@ -1799,19 +1753,25 @@
       }
     ],
     "dates": {
-      "departure": "2026-12-01",
-      "showDate": "2026-12-01",
-      "checkin": "2026-12-01",
-      "checkout": "2026-12-03"
+      "departure": "2026-12-15",
+      "showDate": "2026-12-15",
+      "checkin": "2026-12-15",
+      "checkout": "2026-12-17"
     },
     "utilities": {
       "phoneTopup": {
         "phone": "+84900000102",
         "provider": "VIETTEL",
-        "denomination": 100000
+        "denomination": 100000,
+        "history": {
+          "transactionId": "b80b195f231e11e7d6b721e8",
+          "email": "kh2@vb.test",
+          "denomination": 50000,
+          "status": "completed"
+        }
       },
       "movie": {
-        "date": "2026-12-01",
+        "date": "2026-12-15",
         "provider": "0",
         "movie": "0",
         "option": 1,
@@ -1825,7 +1785,7 @@
         ]
       },
       "flight": {
-        "date": "2026-12-01",
+        "date": "2026-12-15",
         "from": "SGN",
         "to": "HAN",
         "cabin": "ECONOMY",
@@ -1833,8 +1793,8 @@
         "soldOut": "VB102"
       },
       "hotel": {
-        "checkin": "2026-12-01",
-        "checkout": "2026-12-03",
+        "checkin": "2026-12-15",
+        "checkout": "2026-12-17",
         "city": "SGN",
         "room": "STANDARD",
         "available": "HOTEL1",
@@ -1844,6 +1804,329 @@
         "available": "PRODUCT1",
         "twoLeft": "PRODUCT2",
         "soldOut": "PRODUCT3"
+      },
+      "paymentCases": [
+        {
+          "kind": "unpaid",
+          "service": "electricity",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "VBDEMO01E"
+          },
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 370000
+            },
+            "payment": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "kind": "paid",
+          "service": "electricity",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "VBPAID01E"
+          },
+          "expected": {
+            "quote": {
+              "error": "failed-precondition"
+            }
+          }
+        },
+        {
+          "kind": "unseeded_code",
+          "service": "electricity",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "VBUNKNOWNE"
+          },
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 400000
+            }
+          },
+          "generatesInvoice": true
+        },
+        {
+          "kind": "invalid_code",
+          "service": "electricity",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "@"
+          },
+          "expected": {
+            "quote": {
+              "error": "invalid-argument"
+            }
+          }
+        },
+        {
+          "kind": "insufficient_balance",
+          "service": "electricity",
+          "email": "kh5@vb.test",
+          "accountId": "8100000005",
+          "values": {
+            "provider": "0",
+            "code": "VBDEMO05E"
+          },
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 410000
+            },
+            "payment": {
+              "error": "failed-precondition",
+              "message": "Insufficient account balance."
+            }
+          }
+        },
+        {
+          "kind": "unpaid",
+          "service": "water",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "VBDEMO01W"
+          },
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 190000
+            },
+            "payment": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "kind": "paid",
+          "service": "water",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "VBPAID01W"
+          },
+          "expected": {
+            "quote": {
+              "error": "failed-precondition"
+            }
+          }
+        },
+        {
+          "kind": "unseeded_code",
+          "service": "water",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "VBUNKNOWNW"
+          },
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 185000
+            }
+          },
+          "generatesInvoice": true
+        },
+        {
+          "kind": "invalid_code",
+          "service": "water",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "code": "@"
+          },
+          "expected": {
+            "quote": {
+              "error": "invalid-argument"
+            }
+          }
+        },
+        {
+          "kind": "insufficient_balance",
+          "service": "water",
+          "email": "kh5@vb.test",
+          "accountId": "8100000005",
+          "values": {
+            "provider": "0",
+            "code": "VBDEMO05W"
+          },
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 210000
+            },
+            "payment": {
+              "error": "failed-precondition",
+              "message": "Insufficient account balance."
+            }
+          }
+        },
+        {
+          "kind": "valid",
+          "service": "phone_topup",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "phone": "+84900000102"
+          },
+          "amount": 100000,
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 100000
+            },
+            "payment": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "kind": "insufficient_balance",
+          "service": "phone_topup",
+          "email": "kh5@vb.test",
+          "accountId": "8100000005",
+          "values": {
+            "provider": "0",
+            "phone": "+84900000102"
+          },
+          "amount": 100000,
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 100000
+            },
+            "payment": {
+              "error": "failed-precondition",
+              "message": "Insufficient account balance."
+            }
+          }
+        },
+        {
+          "kind": "invalid_phone",
+          "service": "phone_topup",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "phone": "09012"
+          },
+          "expected": {
+            "quote": {
+              "error": "invalid-argument"
+            },
+            "payment": 100000
+          }
+        },
+        {
+          "kind": "invalid_denomination",
+          "service": "phone_topup",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "phone": "+84900000102"
+          },
+          "expected": {
+            "quote": {
+              "error": "invalid-argument"
+            },
+            "payment": 12345
+          }
+        },
+        {
+          "kind": "unregistered_phone",
+          "service": "phone_topup",
+          "email": "kh1@vb.test",
+          "accountId": "8100000001",
+          "values": {
+            "provider": "0",
+            "phone": "+84900000999"
+          },
+          "amount": 100000,
+          "expected": {
+            "quote": {
+              "status": "quoted",
+              "amount": 100000
+            }
+          }
+        }
+      ],
+      "internet": {
+        "supportedByApp": false,
+        "supportedByApi": false,
+        "currency": "VND",
+        "providers": [
+          {
+            "id": "VNPT",
+            "name": "VNPT · Mock"
+          },
+          {
+            "id": "FPT",
+            "name": "FPT Telecom · Mock"
+          },
+          {
+            "id": "VIETTEL",
+            "name": "Viettel · Mock"
+          }
+        ],
+        "cases": [
+          {
+            "providerId": "VNPT",
+            "customerCode": "VBDEMO01I",
+            "billStatus": "unpaid",
+            "amount": 220000,
+            "expected": {
+              "lookup": "found",
+              "payment": "completed"
+            }
+          },
+          {
+            "providerId": "FPT",
+            "customerCode": "VBPAID01I",
+            "billStatus": "paid",
+            "amount": 250000,
+            "expected": {
+              "lookup": "found",
+              "payment": "already_paid"
+            }
+          },
+          {
+            "providerId": "VIETTEL",
+            "customerCode": "VBUNKNOWNI",
+            "billStatus": "not_found",
+            "expected": {
+              "lookup": "not_found"
+            }
+          },
+          {
+            "providerId": "VNPT",
+            "customerCode": "VBFAIL01I",
+            "billStatus": "unpaid",
+            "amount": 240000,
+            "expected": {
+              "lookup": "found",
+              "payment": "insufficient_balance"
+            }
+          }
+        ]
       }
     },
     "map": {
@@ -1880,22 +2163,503 @@
       "smallTransferVnd": 100000,
       "faceReviewThresholdVnd": 5000000,
       "dailyLimitCustomerEmail": "kh3@vb.test",
-      "initialDailyLimitVnd": 1000000
+      "initialDailyLimitVnd": 1000000,
+      "enrollmentSource": "counter_createCustomer"
     },
-    "reused": false,
-    "preservedPaths": [],
     "cashDeposit": {
       "officerEmail": "nv@vb.test",
       "customerEmail": "kh1@vb.test",
       "accountNumber": "8100000001",
       "amount": 250000,
       "receiptNumber": "NT-2026-000001",
-      "requiresIdentityRegistration": true,
+      "requiresCustomerApproval": true,
       "auditCollections": [
         "cashDeposits",
         "accountAudits",
-        "transactions"
+        "transactions",
+        "accountEntries"
       ]
+    }
+  },
+  "referenceImage": {
+    "email": "kh1@vb.test",
+    "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+    "file": "ekyc-reference-demo.png",
+    "contentType": "image/png",
+    "storagePath": "ekyc/demo-references/kh1.png",
+    "profileField": "ekycReferencePhotoPath",
+    "purpose": "synthetic_reference_read"
+  },
+  "historyCollections": {
+    "utilityInvoices": {
+      "2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480": {
+        "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "service": "electricity",
+        "providerId": "EVNHCMC",
+        "customerCode": "VBDEMO01E",
+        "period": "2026-11",
+        "amount": 380000,
+        "customerName": "Nguyễn Minh An",
+        "status": "paid",
+        "environment": "demo",
+        "transactionId": "316322ccd3acdc54df082d15",
+        "paidAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        }
+      }
+    },
+    "serviceOrders": {
+      "a1f30460c327269d30de91b60a758b56c1c0ea9201de37aa3ed67c4c88b2a586": {
+        "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "service": "electricity",
+        "amount": 380000,
+        "unitPrice": 380000,
+        "quantity": 1,
+        "option": 0,
+        "values": {
+          "provider": "0",
+          "code": "VBDEMO01E",
+          "providerId": "EVNHCMC"
+        },
+        "invoiceId": "2aaa8f0b54f0c793000b6cd306a8de8592e0c85f2cf8024414bfeb891f57c480",
+        "inventory": [],
+        "customerCode": "VBDEMO01E",
+        "customerName": "Nguyễn Minh An",
+        "catalogVersion": 1,
+        "status": "paid",
+        "reference": "VB-A1F30460C327",
+        "requestHash": "1bcd4c16f2e01f555185024e4d800848bd5cdc8a3da98c8068333aab5e413482",
+        "expiresAt": {
+          "$timestamp": "2026-11-30T02:30:00.000Z"
+        },
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        },
+        "environment": "demo",
+        "transactionId": "316322ccd3acdc54df082d15",
+        "bookingCode": "ELECTRICITY-A1F30460C3",
+        "paidAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        }
+      },
+      "45292c586613c463e6f6d47edc2e65aaa2077bfc5f9c88992a220dcad8eb55dd": {
+        "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "service": "phone_topup",
+        "amount": 50000,
+        "unitPrice": 50000,
+        "quantity": 1,
+        "option": 0,
+        "values": {
+          "provider": "0",
+          "phone": "+84900000102",
+          "providerId": "VIETTEL"
+        },
+        "invoiceId": null,
+        "inventory": [],
+        "customerCode": "+84900000102",
+        "customerName": "Trần Hoài Bình",
+        "catalogVersion": 1,
+        "status": "paid",
+        "reference": "VB-45292C586613",
+        "requestHash": "dfcc396637bd2f4ecee7ce43a4179f73a66efde8586e78318e94626dab2cf0b1",
+        "expiresAt": {
+          "$timestamp": "2026-11-30T02:35:00.000Z"
+        },
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        },
+        "environment": "demo",
+        "transactionId": "b80b195f231e11e7d6b721e8",
+        "bookingCode": "PHONE_TOPUP-45292C5866",
+        "paidAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        }
+      }
+    },
+    "transactions": {
+      "316322ccd3acdc54df082d15": {
+        "transactionId": "316322ccd3acdc54df082d15",
+        "type": "bill_payment",
+        "sourceAccountId": "8100000001",
+        "amount": 380000,
+        "note": "",
+        "destinationAccountId": null,
+        "destinationBankName": null,
+        "destinationAccountNumber": null,
+        "billerType": "electricity",
+        "billerCustomerCode": "VBDEMO01E",
+        "fundingMethod": "ledger",
+        "serviceOrderId": "a1f30460c327269d30de91b60a758b56c1c0ea9201de37aa3ed67c4c88b2a586",
+        "loanAccountId": null,
+        "recipientIdentifier": null,
+        "orderReference": "VB-A1F30460C327",
+        "sourceAccountNumber": "8100000001",
+        "currency": "VND",
+        "status": "completed",
+        "sourceOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationOwnerId": null,
+        "initiatedByUserId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "environment": "demo",
+        "otpVerifiedAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        },
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        },
+        "completedAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        }
+      },
+      "b80b195f231e11e7d6b721e8": {
+        "transactionId": "b80b195f231e11e7d6b721e8",
+        "type": "topup",
+        "sourceAccountId": "8100000002",
+        "amount": 50000,
+        "note": "",
+        "destinationAccountId": null,
+        "destinationBankName": null,
+        "destinationAccountNumber": null,
+        "billerType": "phone_topup",
+        "billerCustomerCode": "+84900000102",
+        "fundingMethod": "ledger",
+        "serviceOrderId": "45292c586613c463e6f6d47edc2e65aaa2077bfc5f9c88992a220dcad8eb55dd",
+        "loanAccountId": null,
+        "recipientIdentifier": null,
+        "orderReference": "VB-45292C586613",
+        "sourceAccountNumber": "8100000002",
+        "currency": "VND",
+        "status": "completed",
+        "sourceOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationOwnerId": null,
+        "initiatedByUserId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "environment": "demo",
+        "otpVerifiedAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        },
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        },
+        "completedAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        }
+      },
+      "e6dd9dc35ca5ea3879efc66c": {
+        "transactionId": "e6dd9dc35ca5ea3879efc66c",
+        "type": "transfer",
+        "sourceAccountId": "8100000001",
+        "amount": 125000,
+        "note": "Chuyển tiền demo",
+        "destinationAccountId": "8100000002",
+        "destinationBankName": null,
+        "destinationAccountNumber": "8100000002",
+        "billerType": null,
+        "billerCustomerCode": null,
+        "fundingMethod": "ledger",
+        "serviceOrderId": null,
+        "loanAccountId": null,
+        "recipientIdentifier": null,
+        "destinationDisplayName": "Trần Hoài Bình",
+        "sourceAccountNumber": "8100000001",
+        "currency": "VND",
+        "status": "completed",
+        "sourceOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "initiatedByUserId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "environment": "demo",
+        "otpVerifiedAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        },
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        },
+        "completedAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        }
+      },
+      "e2bb2535e19d9791cd8e6a2b": {
+        "transactionId": "e2bb2535e19d9791cd8e6a2b",
+        "type": "transfer",
+        "sourceAccountId": "8100000002",
+        "amount": 125000,
+        "note": "Hoàn tiền demo",
+        "destinationAccountId": "8100000001",
+        "destinationBankName": null,
+        "destinationAccountNumber": "8100000001",
+        "billerType": null,
+        "billerCustomerCode": null,
+        "fundingMethod": "ledger",
+        "serviceOrderId": null,
+        "loanAccountId": null,
+        "recipientIdentifier": null,
+        "destinationDisplayName": "Nguyễn Minh An",
+        "sourceAccountNumber": "8100000002",
+        "currency": "VND",
+        "status": "completed",
+        "sourceOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "initiatedByUserId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "environment": "demo",
+        "otpVerifiedAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        },
+        "createdAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        },
+        "completedAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        }
+      }
+    },
+    "accountEntries": {
+      "316322ccd3acdc54df082d15_source": {
+        "type": "bill_payment",
+        "status": "completed",
+        "amount": 380000,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        },
+        "fundingMethod": "ledger",
+        "sourceAccountId": "8100000001",
+        "destinationAccountId": null,
+        "sourceOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationOwnerId": null,
+        "destinationBankName": null,
+        "destinationAccountNumber": null,
+        "billerType": "electricity",
+        "billerCustomerCode": "VBDEMO01E",
+        "note": "",
+        "transactionId": "316322ccd3acdc54df082d15",
+        "ownerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "accountId": "8100000001",
+        "direction": "debit"
+      },
+      "b80b195f231e11e7d6b721e8_source": {
+        "type": "topup",
+        "status": "completed",
+        "amount": 50000,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        },
+        "fundingMethod": "ledger",
+        "sourceAccountId": "8100000002",
+        "destinationAccountId": null,
+        "sourceOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationOwnerId": null,
+        "destinationBankName": null,
+        "destinationAccountNumber": null,
+        "billerType": "phone_topup",
+        "billerCustomerCode": "+84900000102",
+        "note": "",
+        "transactionId": "b80b195f231e11e7d6b721e8",
+        "ownerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "accountId": "8100000002",
+        "direction": "debit"
+      },
+      "e6dd9dc35ca5ea3879efc66c_source": {
+        "type": "transfer",
+        "status": "completed",
+        "amount": 125000,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        },
+        "fundingMethod": "ledger",
+        "sourceAccountId": "8100000001",
+        "destinationAccountId": "8100000002",
+        "sourceOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationBankName": null,
+        "destinationAccountNumber": "8100000002",
+        "destinationDisplayName": "Trần Hoài Bình",
+        "billerType": null,
+        "billerCustomerCode": null,
+        "note": "Chuyển tiền demo",
+        "transactionId": "e6dd9dc35ca5ea3879efc66c",
+        "ownerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "accountId": "8100000001",
+        "direction": "debit"
+      },
+      "e6dd9dc35ca5ea3879efc66c_destination": {
+        "type": "transfer",
+        "status": "completed",
+        "amount": 125000,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        },
+        "fundingMethod": "ledger",
+        "sourceAccountId": "8100000001",
+        "destinationAccountId": "8100000002",
+        "sourceOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationBankName": null,
+        "destinationAccountNumber": "8100000002",
+        "destinationDisplayName": "Trần Hoài Bình",
+        "billerType": null,
+        "billerCustomerCode": null,
+        "note": "Chuyển tiền demo",
+        "transactionId": "e6dd9dc35ca5ea3879efc66c",
+        "ownerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "accountId": "8100000002",
+        "direction": "credit"
+      },
+      "e2bb2535e19d9791cd8e6a2b_source": {
+        "type": "transfer",
+        "status": "completed",
+        "amount": 125000,
+        "createdAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        },
+        "fundingMethod": "ledger",
+        "sourceAccountId": "8100000002",
+        "destinationAccountId": "8100000001",
+        "sourceOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationBankName": null,
+        "destinationAccountNumber": "8100000001",
+        "destinationDisplayName": "Nguyễn Minh An",
+        "billerType": null,
+        "billerCustomerCode": null,
+        "note": "Hoàn tiền demo",
+        "transactionId": "e2bb2535e19d9791cd8e6a2b",
+        "ownerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "accountId": "8100000002",
+        "direction": "debit"
+      },
+      "e2bb2535e19d9791cd8e6a2b_destination": {
+        "type": "transfer",
+        "status": "completed",
+        "amount": 125000,
+        "createdAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        },
+        "fundingMethod": "ledger",
+        "sourceAccountId": "8100000002",
+        "destinationAccountId": "8100000001",
+        "sourceOwnerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "destinationOwnerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "destinationBankName": null,
+        "destinationAccountNumber": "8100000001",
+        "destinationDisplayName": "Nguyễn Minh An",
+        "billerType": null,
+        "billerCustomerCode": null,
+        "note": "Hoàn tiền demo",
+        "transactionId": "e2bb2535e19d9791cd8e6a2b",
+        "ownerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "accountId": "8100000001",
+        "direction": "credit"
+      }
+    },
+    "bills": {
+      "316322ccd3acdc54df082d15": {
+        "billId": "316322ccd3acdc54df082d15",
+        "customerId": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "billerType": "electricity",
+        "billerCustomerCode": "VBDEMO01E",
+        "amount": 380000,
+        "relatedTransactionId": "316322ccd3acdc54df082d15",
+        "status": "paid",
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        }
+      },
+      "b80b195f231e11e7d6b721e8": {
+        "billId": "b80b195f231e11e7d6b721e8",
+        "customerId": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "billerType": "phone_topup",
+        "billerCustomerCode": "+84900000102",
+        "amount": 50000,
+        "relatedTransactionId": "b80b195f231e11e7d6b721e8",
+        "status": "paid",
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        }
+      }
+    },
+    "notifications": {
+      "a72515bf562352059855364764b78d962eae99d9081ff3a678528fa41112236c": {
+        "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "kind": "money_sent",
+        "amount": 380000,
+        "accountId": "8100000001",
+        "transactionId": "316322ccd3acdc54df082d15",
+        "transactionType": "bill_payment",
+        "read": false,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:00:00.000Z"
+        }
+      },
+      "7448b95f8ebbdeb9e864fb5b2f724d4540a581241892bfcc8e229a46ac33be29": {
+        "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "kind": "money_sent",
+        "amount": 50000,
+        "accountId": "8100000002",
+        "transactionId": "b80b195f231e11e7d6b721e8",
+        "transactionType": "topup",
+        "read": false,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        }
+      },
+      "e740224192b13f8c3639826975068e3662d15ca739151294d11e7104d5b75eb7": {
+        "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "kind": "money_sent",
+        "amount": 125000,
+        "accountId": "8100000001",
+        "transactionId": "e6dd9dc35ca5ea3879efc66c",
+        "transactionType": "transfer",
+        "read": false,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        }
+      },
+      "cd76e76bbe64da2e4c986067604b4420cf1731d6d53ba3785ebdf670fb32b8d5": {
+        "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "kind": "money_received",
+        "amount": 125000,
+        "accountId": "8100000002",
+        "transactionId": "e6dd9dc35ca5ea3879efc66c",
+        "transactionType": "transfer",
+        "read": false,
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:10:00.000Z"
+        }
+      },
+      "970d47f2ccb47493730e38080f4c6aa2b8450f5e17ea064470f6d8657b60620a": {
+        "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "kind": "money_sent",
+        "amount": 125000,
+        "accountId": "8100000002",
+        "transactionId": "e2bb2535e19d9791cd8e6a2b",
+        "transactionType": "transfer",
+        "read": false,
+        "createdAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        }
+      },
+      "ec3de563cffd173350fead49e55ed817c70ffb0684742e4754a49396996647c4": {
+        "uid": "0XDWqyZj8BRutnYvAnVubWWSGGH3",
+        "kind": "money_received",
+        "amount": 125000,
+        "accountId": "8100000001",
+        "transactionId": "e2bb2535e19d9791cd8e6a2b",
+        "transactionType": "transfer",
+        "read": false,
+        "createdAt": {
+          "$timestamp": "2026-12-01T03:00:00.000Z"
+        }
+      }
+    },
+    "topups": {
+      "b80b195f231e11e7d6b721e8": {
+        "uid": "VcRhRNwtqaNGaSzoRWXblevVS4h1",
+        "phone": "+84900000102",
+        "providerId": "VIETTEL",
+        "amount": 50000,
+        "status": "completed",
+        "environment": "demo",
+        "createdAt": {
+          "$timestamp": "2026-11-30T02:05:00.000Z"
+        }
+      }
     }
   }
 }

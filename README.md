@@ -1,104 +1,83 @@
 # VulBank
 
-Android Java/XML dùng Firebase Authentication để đăng nhập, Firestore để đọc dữ liệu và Express để thực hiện nghiệp vụ. Express gọi Face Verification Service để đối chiếu ảnh và dùng Supabase Storage riêng tư để lưu ảnh eKYC đã đăng ký. Bản này dành cho lần triển khai đầu sau refactor với tài khoản tạo mới.
+VulBank là ứng dụng ngân hàng Android viết bằng Java/XML. Khách hàng dùng ứng dụng để quản lý tài khoản, chuyển tiền, xem lịch sử và thanh toán tiện ích. Nhân viên dùng ứng dụng để mở hồ sơ tại quầy, xử lý yêu cầu của khách và theo dõi giao dịch. Android đăng nhập bằng Firebase Auth, đọc dữ liệu theo Firestore Rules và gửi yêu cầu nghiệp vụ qua Express. Express kiểm tra quyền, xác thực giao dịch và ghi sổ trên Firestore.
 
-| Thành phần | Thư mục |
+| Thành phần | Thư mục | Kết nối |
+| --- | --- | --- |
+| Android | [mobile](mobile) | Firebase Authentication, Firestore và Express qua HTTPS |
+| Express | [services/vulbank-api](services/vulbank-api) | Firebase Admin, Supabase Storage và Face Verification Service |
+| Face Verification Service | [services/face-verification-service](services/face-verification-service) | FastAPI, InsightFace `buffalo_sc` và mô hình chống giả mạo `anti-spoof-mn3` |
+| Firestore | [firebase](firebase) | Rules, indexes và cấu hình emulator dùng cho kiểm thử |
+
+## Tích hợp thật, sandbox và mock
+
+| Loại | Phạm vi |
 | --- | --- |
-| Ứng dụng Android | [mobile](mobile) |
-| API Express và logic ghi sổ | [services/vulbank-api](services/vulbank-api) |
-| Face Verification Service | [services/face-verification-service](services/face-verification-service) |
-| Firestore rules và indexes | [firebase](firebase) |
+| Tích hợp thật | Firebase Auth quản lý danh tính, Firestore lưu hồ sơ và sổ giao dịch, Supabase Storage lưu ảnh riêng tư. Face Service chạy mô hình xác minh trên dữ liệu ảnh do Express chuyển tiếp. |
+| Tích hợp thật theo cấu hình | Resend gửi thông tin đăng nhập ban đầu khi mở hồ sơ tại quầy. Geoapify cung cấp bản đồ/chỉ đường. Chatbot dùng Gemini khi bật và xử lý ý định cục bộ khi tắt. |
+| Sandbox | Nạp tiền qua VNPay Sandbox. IPN có chữ ký hợp lệ mới ghi có. Trang return hướng dẫn khách quay lại ứng dụng để kiểm tra trạng thái. |
+| Mock nghiệp vụ | Chuyển sang tài khoản MB/VCB demo, điện, nước, nạp điện thoại, chuyến bay, rạp phim, khách sạn và mua sắm. Danh mục và kết quả nằm trong Firestore thử nghiệm. Express ghi sổ trên số dư demo. |
+| Dữ liệu mẫu độc lập | Internet là bộ mã và kết quả mock tham chiếu. Android và Express hiện chưa có chức năng thanh toán Internet. |
 
 ## Luồng nghiệp vụ
 
-- Nhân viên nhập thông tin, tải ảnh mặt trước CCCD, đối chiếu thông tin với CCCD gốc và chụp khách tại quầy. Sau khi nhân viên xác nhận đã kiểm tra CCCD, Express lưu ảnh chụp tại quầy làm mẫu eKYC và tạo hồ sơ cùng tài khoản ngân hàng.
-- Khách vào **Hồ sơ → Thiết lập hoặc đổi PIN giao dịch** và xác nhận mật khẩu để đặt PIN sáu chữ số. Sau khi xem lại giao dịch và nhập đúng PIN, app hiển thị và tự điền System OTP. Khách nhấn **Xác nhận**. Khoản dưới **5.000.000 VND** có thể ghi sổ ngay. Từ đúng **5.000.000 VND**, app yêu cầu thực hiện các hành động ngẫu nhiên trước camera sau khi backend xác nhận OTP. Mã OTP và bước xác minh khuôn mặt có thời hạn riêng, mỗi bước tối đa 5 phút. Nếu đóng phiên trước khi xác nhận mã, khách có thể bắt đầu lại để lấy mã mới.
-- Bật **Đăng nhập sinh trắc học** trong Hồ sơ. Android BiometricPrompt xác thực cục bộ bằng sinh trắc học mạnh và dùng khóa riêng trong Android Keystore để ký thử thách. Express kiểm tra chữ ký P-256 rồi cấp Firebase custom token.
-- Đổi số trong Hồ sơ bằng thử thách camera gắn với số mới. Sau khi xác minh thành công, Express cập nhật Firebase Auth, hồ sơ và chỉ mục tra cứu theo số điện thoại. Nếu mất kết nối lúc đồng bộ, xác minh lại với cùng số mới để hoàn tất.
-- Khi không thể xác minh khuôn mặt, khách mở **Hồ sơ → Yêu cầu đổi số điện thoại**, nhập số mới và lý do, có thể đính kèm ảnh CCCD. Trong **Danh sách khách hàng → Yêu cầu đổi số**, nhân viên đối chiếu ảnh eKYC với ảnh đính kèm và kiểm tra danh tính cùng CCCD gốc tại quầy trước khi duyệt. Nếu từ chối, nhân viên ghi lý do. Nếu đồng bộ bị gián đoạn, yêu cầu ở trạng thái **Đang cập nhật** để nhân viên tiếp tục. Khi hoàn tất, hệ thống thu hồi phiên cũ, thông báo trong ứng dụng và lưu nhật ký xử lý. Ảnh CCCD dùng kho ảnh riêng tư hiện có.
-- **Quên mật khẩu** dùng email để tìm tài khoản, rồi thực hiện thử thách camera. Express cấp quyền đặt mật khẩu trong 5 phút và dùng một lần. App đặt mật khẩu trực tiếp. Sau đó khách đăng nhập lại bằng mật khẩu mới.
-- Ba nhóm luồng trên dùng chung Active Liveness và đối chiếu eKYC. Server chọn ba hành động từ quay trái, quay phải, cúi cằm và ngẩng cằm. Service kiểm tra thứ tự, sự liên tục của khuôn mặt và dấu hiệu giả mạo, rồi tự chọn khung hình đạt chất lượng từ lượt vừa quay. Mỗi phiên có tối đa ba lượt, mỗi lượt có thử thách riêng và dùng một lần.
-- Các chức năng tài chính kiểm tra vai trò, quyền sở hữu, trạng thái tài khoản, số dư và hạn mức tương ứng. Khi một thao tác yêu cầu Face Verification mà hồ sơ thiếu ảnh đăng ký, app hướng dẫn khách liên hệ nhân viên để bổ sung mẫu.
-- VNPay tạo lệnh thanh toán sau khi giao dịch đã qua các bước xác thực tương ứng. IPN có chữ ký hợp lệ mới ghi có. URL quay lại app để kiểm tra trạng thái. Các giao dịch tại quầy, thanh toán khoản vay, tiện ích và chuyển khoản dùng chung quy trình xác thực và logic ghi sổ.
+- Nhân viên đối chiếu CCCD gốc tại quầy, tải ảnh mặt trước CCCD và chụp khách. Express lưu ảnh chụp làm mẫu eKYC trong bucket riêng tư rồi tạo hồ sơ và tài khoản. Thông tin đăng nhập ban đầu được gửi qua Resend.
+- Khách xác nhận mật khẩu để đặt PIN sáu chữ số trong Hồ sơ. Khi thanh toán, nhập PIN và xác nhận System OTP trong app. Từ **5.000.000 VND**, giao dịch cần thêm Active Liveness và đối chiếu eKYC. OTP và bước xác minh khuôn mặt có thời hạn riêng, tối đa 5 phút cho mỗi bước.
+- Đăng nhập sinh trắc học dùng BiometricPrompt và khóa Android Keystore. Quên mật khẩu và đổi số trực tiếp dùng Active Liveness với mẫu ảnh đã đăng ký. Khi cần đổi số tại quầy, khách gửi yêu cầu và nhân viên đối chiếu danh tính trước khi quyết định. Hệ thống thu hồi phiên cũ khi đổi số hoàn tất.
+- Giao dịch kiểm tra quyền sở hữu, trạng thái tài khoản, số dư và hạn mức. Nạp/rút tiền mặt bắt đầu từ chứng từ do nhân viên ghi nhận, sau đó khách xác nhận trong app. Chuyển khoản, trả khoản vay và mua tiện ích cùng dùng quy trình xác thực và ghi sổ.
 
-## Cấu hình và chạy
+## Dữ liệu demo
 
-### Firebase và Supabase
+[Dữ liệu tổng hợp](services/vulbank-api/data/firestore-manual-data.json) chứa thông tin Firebase Auth, hồ sơ, số dư, lịch sử và kết quả mong đợi. Các file `*.commit.json` là payload Firestore REST cùng bộ dữ liệu. Số dư bên dưới là số dư tài khoản thanh toán sau khi ghi nhận lịch sử mẫu.
 
-1. Bật Firebase Authentication Email/Password và Firestore trong project. Tạo tài khoản nhân viên trong Firebase Auth và tạo `users/{uid}` tương ứng với `role: "officer"`, `fullName`, `email` và `disabled: false`.
-2. Từ thư mục `firebase/`, chạy `npm ci`, sau đó chạy `npx firebase deploy --only firestore:rules,firestore:indexes --project PROJECT_ID` với ID dự án đích. Tạo khách qua luồng tại quầy. Dùng dữ liệu danh mục, đối tác hoặc chi nhánh demo trong `services/vulbank-api/data/` nếu cần dữ liệu cho các chức năng đó.
-3. Trong Supabase, tạo bucket `ekyc` ở chế độ riêng tư và giới hạn JPEG/PNG, tối đa 5 MiB mỗi ảnh. Cấp khóa server cho Express. Ảnh khách chụp tại quầy là mẫu eKYC được lưu. Các khung hình thử thách chỉ được xử lý trong từng yêu cầu.
+| Vai trò | Email Firebase Auth | Tài khoản thanh toán | Số dư (VND) |
+| --- | --- | --- | ---: |
+| Nhân viên | `nv@vb.test` | — | — |
+| Khách Nguyễn Minh An | `kh1@vb.test` | `8100000001` | 30.000.000 |
+| Khách Trần Hoài Bình | `kh2@vb.test` | `8100000002` | 12.500.000 |
+| Khách Lê Ngọc Chi | `kh3@vb.test` | `8100000003` | 5.000.000 |
+| Khách Phạm Quốc Dũng | `kh4@vb.test` | `8100000004` | 650.000 |
+| Khách Võ Thanh Hà | `kh5@vb.test` | `8100000005` | 0 |
 
-### Face Verification Service
+Quản trị viên đặt mật khẩu khi tạo người dùng trong Firebase Auth thử nghiệm. Mỗi khách tự đặt PIN trong Hồ sơ. Email miền `.test` dùng làm định danh đăng nhập. Các ca mở hồ sơ có gửi email cần một địa chỉ thử nghiệm nhận được thư.
 
-Chạy từ `services/face-verification-service/`. Sao chép `.env.example` thành `.env`, đặt API key ngẫu nhiên từ 32 ký tự và cấu hình ngưỡng cho bộ ảnh thử.
+### Mã hóa đơn và nạp điện thoại
 
-```powershell
-docker build -t vulbank-face-verification .
-docker run --rm -p 127.0.0.1:8000:8000 --env-file .env vulbank-face-verification
-```
+Seed điện và nước áp dụng cho **kỳ 2026-12 theo UTC+7**. Khi sang kỳ khác, API tính ID hóa đơn từ kỳ hiện tại. Các mã `VBPAID...` cần bản ghi tương ứng của kỳ mới để giữ trạng thái đã trả tiền.
 
-Docker đóng gói `buffalo_sc` và mô hình chống giả mạo `anti-spoof-mn3`. Trên Render, đặt `PORT=8000` và `FACE_MODEL_NAME=buffalo_sc` hoặc dùng mặc định trong image. Kiểm tra `GET /health` khi hai model đã nạp. Khi host API và dịch vụ khuôn mặt ở các máy khác nhau, cung cấp URL HTTPS cho Express. Phát hành Android, Express và Face Service cùng phiên bản trước khi mở lại các luồng xác minh khuôn mặt. Nếu nâng cấp từ bản chỉ dùng ảnh đơn, APK cũ cần cập nhật. Xem [hướng dẫn Face Verification Service](services/face-verification-service/README.md).
+| Dịch vụ · nhà cung cấp | Đầu vào | Kết quả trong app/API hiện tại |
+| --- | --- | --- |
+| Điện · EVN TP.HCM (`EVNHCMC`) | `VBDEMO01E` / `VBPAID01E` | Còn nợ 370.000 VND và có thể thanh toán / hóa đơn đã trả bị từ chối thanh toán lại. |
+| Nước · SAWACO (`SAWACO`) | `VBDEMO01W` / `VBPAID01W` | Còn nợ 190.000 VND và có thể thanh toán / hóa đơn đã trả bị từ chối thanh toán lại. |
+| Điện và nước · cùng nhà cung cấp ở trên | `VBDEMO05E` / `VBDEMO05W`, nguồn `8100000005` | Có báo giá, bước thanh toán báo số dư không đủ. |
+| Điện và nước · cùng nhà cung cấp ở trên | `VBUNKNOWNE` / `VBUNKNOWNW` | Mã hợp lệ chưa có bản ghi được API tạo hóa đơn mock và trả báo giá. Mã `@` bị từ chối do sai định dạng. |
+| Điện thoại · Viettel (`VIETTEL`) | `0900000102`, 100.000 VND | Báo giá hợp lệ. Có thể nạp từ `8100000001`. Nguồn `8100000005` báo số dư không đủ. |
+| Điện thoại · Viettel (`VIETTEL`) | `09012` hoặc mệnh giá 12.345 VND | API từ chối số sai định dạng hoặc mệnh giá ngoài danh mục. API vẫn báo giá cho số đúng định dạng chưa có trong seed. |
+| Điện thoại · Viettel (`VIETTEL`) | `0900000102`, 50.000 VND | Ca đã nạp nằm trong lịch sử của `kh2@vb.test`. Mỗi đơn nạp là một lần mua riêng. |
 
-### Express
+Internet chỉ có dữ liệu tham chiếu trong `scenarios.utilities.internet`.
 
-Trong `services/vulbank-api/`, dùng Node.js từ 24.12.0 đến trước 25 và sao chép [cấu hình mẫu](services/vulbank-api/.env.example) thành `.env`.
+| Nhà cung cấp mock | Mã | Trạng thái mô phỏng |
+| --- | --- | --- |
+| VNPT | `VBDEMO01I` | Còn nợ 220.000 VND, thanh toán thành công. |
+| FPT Telecom | `VBPAID01I` | Đã trả 250.000 VND, từ chối thanh toán lại. |
+| Viettel | `VBUNKNOWNI` | Không tìm thấy hóa đơn. |
+| VNPT | `VBFAIL01I` | Còn nợ 240.000 VND, thanh toán thất bại vì thiếu tiền. |
 
-| Biến | Giá trị |
-| --- | --- |
-| `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON` | ID và credential Firebase Admin của môi trường đích |
-| `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_EKYC_BUCKET` | URL, khóa server và bucket riêng tư |
-| `FACE_VERIFICATION_URL`, `FACE_SERVICE_API_KEY` | URL gốc của Face Verification Service. Khóa trùng với `FACE_API_KEY` phía FastAPI |
-| `RESEND_API_KEY`, `ONBOARDING_EMAIL_FROM` | Khóa Resend và địa chỉ gửi email cấp tài khoản |
-| `TRANSACTION_AUTH_SECRET` | Bí mật ổn định ít nhất 32 ký tự để bảo vệ PIN và OTP |
-| `VNPAY_ENABLED`, `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`, `VNPAY_RETURN_URL` | Cấu hình merchant sandbox. Đặt `VNPAY_ENV=sandbox` |
-| `ENFORCE_APP_CHECK`, `TRUST_PROXY_HOPS` | App Check phải đồng bộ với APK. Số reverse proxy tin cậy theo cấu hình host |
-| `ROUTES_ENABLED`, `GEOAPIFY_API_KEY` | Bật chỉ đường đi bộ đến chi nhánh và đặt khóa Geoapify phía máy chủ |
-| `CHATBOT_AI_ENABLED`, `GEMINI_API_KEY`, `GEMINI_MODEL` | Tùy chọn dùng Gemini. Khi tắt, chatbot dùng xử lý ý định cục bộ |
+### Ảnh eKYC tham chiếu
 
-```powershell
-npm ci
-npm run build
-npm start
-```
-
-Chạy `npm run preflight` để kiểm tra cấu hình triển khai đầy đủ. Lệnh yêu cầu URL HTTPS cho Supabase và Face Verification Service, cấu hình VNPay sandbox và chỉ đường qua Geoapify. Lệnh chỉ kiểm tra cấu hình.
-
-Trên Render, đặt Root Directory là `services/vulbank-api` nếu repository chứa toàn bộ source. Dùng `npm ci` để build, `npm start` để chạy và `/health` cho health check. Đăng ký `https://API_HOST/api/payments/vnpay/ipn` trong cấu hình merchant VNPay sandbox. URL return là `https://API_HOST/api/payments/vnpay/return`.
-
-### Android
-
-Đặt `google-services.json` của ứng dụng `com.vulbank.app` ở `mobile/app/`. Dùng JDK 21 và Android SDK Platform 37. Sao chép `mobile/local.properties.example` thành `mobile/local.properties`, đặt `sdk.dir` theo máy và `backend.baseUrl` thành URL gốc HTTPS của Express. Đặt `maps.geoapifyApiKey` nếu cần hiển thị bản đồ. Khóa bản đồ được đóng gói trong APK và nên dùng khóa riêng cho Android. Nếu bật App Check, dùng `-PenforceAppCheck=true` và đăng ký Play Integrity cho bản phát hành hoặc debug token cho bản debug.
-
-```powershell
-cd mobile
-.\gradlew.bat :app:assembleDebug
-```
-
-APK debug được tạo tại `mobile/app/build/outputs/apk/debug/app-debug.apk`. Để build bản phát hành bằng `:app:bundleRelease` hoặc `:app:assembleRelease`, đặt các biến môi trường `VULBANK_KEYSTORE_FILE`, `VULBANK_KEYSTORE_PASSWORD`, `VULBANK_KEY_ALIAS` và `VULBANK_KEY_PASSWORD`.
-
-Để chạy luồng demo, dùng tài khoản nhân viên tạo hai khách mới, nạp vào tài khoản nguồn qua chứng từ quầy hoặc VNPay sandbox, rồi kiểm tra hai mức giao dịch. Với BiometricPrompt, dùng thiết bị có sinh trắc học mạnh đã đăng ký.
+[Ảnh chân dung tổng hợp](services/vulbank-api/data/ekyc-reference-demo.png) dùng cho ca đọc ảnh riêng tư của nhân viên trong môi trường thử nghiệm. Để bật ca này, tải PNG lên bucket riêng tư tại đường dẫn trong `referenceImage.storagePath`, rồi điền giá trị đó vào `users/{uid}.ekycReferencePhotoPath` của tài khoản ghi trong `referenceImage`. Giữ `ekycStatus: pending` cho hồ sơ seed. Ca Active Liveness thành công cần ảnh chụp người thử nghiệm khi nhân viên tạo hồ sơ mới tại quầy.
 
 ## Kiểm thử
 
-| Phạm vi | Lệnh và thư mục |
+| Phạm vi | Lệnh |
 | --- | --- |
-| Backend | `npm run lint`, `npm run build`, `npm test` trong `services/vulbank-api/` |
-| Firebase + Express | Cài dependencies của API trước bằng `npm ci` trong `services/vulbank-api/`. Sau đó chạy `npm ci` và `npm run test:rules` trong `firebase/`. Dùng Auth và Firestore Emulator với project `demo-vulbank` |
-| Face Service | `python -m pip install -r requirements-dev.txt` rồi `python -m pytest -q` trong `services/face-verification-service/` |
-| Android | `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` trong `mobile/`. Chạy thêm `.\gradlew.bat :app:connectedDebugAndroidTest` khi có emulator hoặc thiết bị kết nối |
+| Express | Từ `services/vulbank-api/`, chạy `npm ci`, `npm run lint`, `npm run build` và `npm test`. |
+| Firebase và Express | Sau khi cài dependencies của API, chạy `npm ci` và `npm run test:rules` trong `firebase/`. Bộ kiểm thử dùng Firebase Auth/Firestore Emulator với `demo-vulbank`, adapter lưu ảnh trong bộ nhớ và Face Service giả lập. |
+| Face Service | Từ `services/face-verification-service/`, cài `python -m pip install -r requirements-dev.txt` rồi chạy `python -m pytest -q`. Dockerfile đóng gói hai mô hình dùng khi chạy dịch vụ. |
+| Android | Từ `mobile/`, chạy `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`. Dùng `.\gradlew.bat :app:connectedDebugAndroidTest` khi có emulator hoặc thiết bị. |
 
-
-### Kết quả kiểm thử đã ghi nhận
-
-| Phạm vi | Kết quả |
-| --- | --- |
-| Express | Build và ESLint đạt. **107/107** bài test đạt, gồm hai mốc 4.999.999 và 5.000.000 VND, thử thách liveness dùng một lần, giới hạn ba lượt, dữ liệu đã gửi và callback VNPay lặp. |
-| Express + Firebase Emulator | Tạo hai khách mới qua HTTP, kiểm tra quyền Firestore và xác nhận hai mức giao dịch. IPN ký bằng khóa thử nghiệm ghi có đúng một lần. Đổi số cập nhật Auth, Firestore và chỉ mục. Chữ ký P-256 cấp Firebase custom token đổi được thành phiên. Quyền đặt lại mật khẩu dùng một lần và mật khẩu mới đăng nhập được. Tích hợp dùng adapter lưu ảnh trong bộ nhớ và dịch vụ Face giả lập. |
-| Face Verification Service | **26/26** bài test đạt. Kiểm thử tích hợp Docker nạp `buffalo_sc` và `anti-spoof-mn3` rồi từ chối ba lượt gửi chuỗi 43 khung hình tĩnh trong container giới hạn 0,1 CPU và 512 MiB. Xem [số đo tài nguyên](services/face-verification-service/README.md#docker-and-render). |
-| Android | Build APK debug và biên dịch Java release đạt. **33/33** unit test và **12/12** instrumentation test đạt trên Pixel 8 AVD. Lint có **0 lỗi, 409 cảnh báo**. Kiểm tra OTP chỉ chuyển bước sau khi khách xác nhận. |
-
-Kiểm thử trên môi trường đích còn cần một thiết bị đã đăng ký sinh trắc học mạnh để xác nhận BiometricPrompt, cấu hình Supabase và thông tin merchant để chạy một phiên VNPay sandbox từ Android đến IPN. Các ca đối chiếu trong Docker dùng ảnh mẫu.
+Trên Render, đặt Root Directory lần lượt là `services/vulbank-api` và `services/face-verification-service` cho hai dịch vụ. Dùng `/health` làm health check, đặt `PORT=8000` cho Face Service khi chạy Docker và dùng URL HTTPS của Face Service cho Express. Chạy `npm run preflight` để kiểm tra bộ cấu hình triển khai đầy đủ, gồm Face Service/Supabase qua HTTPS, VNPay Sandbox và Geoapify. VNPay cần IPN `/api/payments/vnpay/ipn` và return URL `/api/payments/vnpay/return` trên host Express.
 
 ## Đề bài đồ án
 
@@ -479,3 +458,52 @@ Chọn ít nhất 3–4 tiện ích và làm trọn vẹn (mỗi cái chạy đ�
 - Lộ khóa API/mật khẩu trong repo.
 
 ---
+
+## Chạy local
+
+Express và Face Service có thể chạy trên máy phát triển. `npm start` dùng Firebase cloud và Android gọi Express qua HTTPS. Firebase Emulator dùng qua `npm run test:rules`. Các lệnh bên dưới dùng PowerShell, Node.js từ 24.12 đến trước 25, JDK 21, nền tảng Android SDK 37 và Docker.
+
+### 1. Chuẩn bị Firebase và Express
+
+1. Tạo dự án Firebase thử nghiệm riêng, bật Authentication Email/Password và Firestore. Trong `firebase/`, chạy `npm ci`, `npx firebase login` rồi `npx firebase deploy --only firestore:rules,firestore:indexes --project PROJECT_ID`, thay `PROJECT_ID` bằng ID dự án thử nghiệm.
+2. Trong `services/vulbank-api/`, chạy `npm ci` và sao chép [`.env.example`](services/vulbank-api/.env.example) thành `.env`. Đặt `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON` cùng dự án thử nghiệm và tạo `TRANSACTION_AUTH_SECRET` ổn định, từ 32 ký tự. Giữ các giá trị bí mật trong `.env` trên máy.
+3. Tạo sáu người dùng Auth bằng Firebase Admin SDK, truyền `uid`, `email`, `displayName` từ `authentication` (`displayName` lấy từ `fullName`). Với khách, dùng thêm `phoneNumber` từ `collections.users[uid].phone`. Đặt mật khẩu thử nghiệm riêng vào trường `password`. Nếu Auth đã có tài khoản, xác nhận UID/email trước khi nhập Firestore. [Firebase Admin SDK](https://firebase.google.com/docs/auth/admin/manage-users)
+4. Trong bản payload dùng để nhập, thay `projects/vulbank/` bằng `projects/PROJECT_ID/`. Gửi bốn file theo thứ tự `01-base.commit.json`, `02-services.commit.json`, `03-scenarios.commit.json`, `04-history.commit.json` vào `POST /v1/projects/PROJECT_ID/databases/(default)/documents:commit` bằng tài khoản quản trị dự án thử nghiệm. Mỗi commit chỉ tạo tài liệu mới và thất bại toàn nhóm nếu có ID trùng. [Firestore REST](https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/commit)
+
+### 2. Khởi động Face Service và Express
+
+Từ `services/face-verification-service/`, sao chép `.env.example` thành `.env` và đặt `FACE_API_KEY` ngẫu nhiên từ 32 ký tự. Các ngưỡng có sẵn là cấu hình khởi đầu cho bộ ảnh thử.
+
+```powershell
+docker build -t vulbank-face-verification .
+docker run --rm -p 127.0.0.1:8000:8000 --env-file .env vulbank-face-verification
+```
+
+Trong `.env` của Express, đặt `FACE_VERIFICATION_URL=http://127.0.0.1:8000` và `FACE_SERVICE_API_KEY` cùng giá trị với `FACE_API_KEY`. Với eKYC và ảnh riêng tư, tạo bucket Supabase chế độ private, cho phép JPEG/PNG và giới hạn 5 MiB. Đặt `SUPABASE_URL`, `SUPABASE_SECRET_KEY` và `SUPABASE_EKYC_BUCKET`. Điền `RESEND_API_KEY` và `ONBOARDING_EMAIL_FROM` nếu thử mở mới hồ sơ tại quầy. VNPay, Geoapify, Gemini và App Check dùng các biến tùy chọn trong cấu hình mẫu.
+
+Từ `services/vulbank-api/`, chạy các lệnh dưới đây. Cổng Express mặc định là 3000.
+
+```powershell
+npm run build
+npm start
+```
+
+Trong terminal khác, kiểm tra hai tiến trình trước khi mở Android.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+Invoke-RestMethod http://127.0.0.1:3000/health
+```
+
+### 3. Build và mở Android
+
+1. Dùng thư mục `mobile/` trong bản source đầy đủ. Git hiện bỏ qua `mobile/`. Thêm `google-services.json` cho ứng dụng `com.vulbank.app` từ đúng dự án Firebase thử nghiệm vào `mobile/app/`.
+2. Sao chép `mobile/local.properties.example` thành `mobile/local.properties`. Đặt `sdk.dir` theo máy và `backend.baseUrl` thành URL gốc HTTPS của reverse proxy trỏ tới Express local hoặc host Express thử nghiệm. Chứng chỉ HTTPS phải được Android tin cậy. Nếu bật App Check, build với `-PenforceAppCheck=true` và đăng ký debug token hoặc Play Integrity theo loại bản build.
+3. Từ `mobile/`, build APK rồi cài lên emulator hoặc thiết bị kết nối. BiometricPrompt cần thiết bị hỗ trợ và có sinh trắc học mạnh đã đăng ký.
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+Bản phát hành dùng `:app:bundleRelease` hoặc `:app:assembleRelease`. Cấu hình `VULBANK_KEYSTORE_FILE`, `VULBANK_KEYSTORE_PASSWORD`, `VULBANK_KEY_ALIAS` và `VULBANK_KEY_PASSWORD` trên máy build.

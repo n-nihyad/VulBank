@@ -92,14 +92,11 @@
           "disabled": {
             "booleanValue": false
           },
-          "ekycPhotoPath": {
-            "nullValue": null
-          },
-          "ekycOriginalPhotoPath": {
-            "nullValue": null
-          },
           "ekycReferencePhotoPath": {
             "nullValue": null
+          },
+          "openingAccountId": {
+            "stringValue": "8100000001"
           }
         }
       },
@@ -156,14 +153,11 @@
           "disabled": {
             "booleanValue": false
           },
-          "ekycPhotoPath": {
-            "nullValue": null
-          },
-          "ekycOriginalPhotoPath": {
-            "nullValue": null
-          },
           "ekycReferencePhotoPath": {
             "nullValue": null
+          },
+          "openingAccountId": {
+            "stringValue": "8100000002"
           }
         }
       },
@@ -220,14 +214,11 @@
           "disabled": {
             "booleanValue": false
           },
-          "ekycPhotoPath": {
-            "nullValue": null
-          },
-          "ekycOriginalPhotoPath": {
-            "nullValue": null
-          },
           "ekycReferencePhotoPath": {
             "nullValue": null
+          },
+          "openingAccountId": {
+            "stringValue": "8100000003"
           }
         }
       },
@@ -284,14 +275,11 @@
           "disabled": {
             "booleanValue": false
           },
-          "ekycPhotoPath": {
-            "nullValue": null
-          },
-          "ekycOriginalPhotoPath": {
-            "nullValue": null
-          },
           "ekycReferencePhotoPath": {
             "nullValue": null
+          },
+          "openingAccountId": {
+            "stringValue": "8100000004"
           }
         }
       },
@@ -348,14 +336,11 @@
           "disabled": {
             "booleanValue": false
           },
-          "ekycPhotoPath": {
-            "nullValue": null
-          },
-          "ekycOriginalPhotoPath": {
-            "nullValue": null
-          },
           "ekycReferencePhotoPath": {
             "nullValue": null
+          },
+          "openingAccountId": {
+            "stringValue": "8100000005"
           }
         }
       },
@@ -399,6 +384,12 @@
           },
           "environment": {
             "stringValue": "demo"
+          },
+          "nickname": {
+            "stringValue": "Thanh toán demo"
+          },
+          "defaultAccount": {
+            "booleanValue": true
           }
         }
       },
@@ -521,7 +512,7 @@
             "stringValue": "checking"
           },
           "balance": {
-            "integerValue": "12000000"
+            "integerValue": "12500000"
           },
           "currency": {
             "stringValue": "VND"
@@ -549,6 +540,12 @@
           },
           "environment": {
             "stringValue": "demo"
+          },
+          "nickname": {
+            "stringValue": "Thanh toán demo"
+          },
+          "defaultAccount": {
+            "booleanValue": true
           }
         }
       },
@@ -638,6 +635,12 @@
           },
           "environment": {
             "stringValue": "demo"
+          },
+          "nickname": {
+            "stringValue": "Thanh toán demo"
+          },
+          "defaultAccount": {
+            "booleanValue": true
           }
         }
       },
@@ -653,7 +656,7 @@
             "stringValue": "checking"
           },
           "balance": {
-            "integerValue": "500000"
+            "integerValue": "650000"
           },
           "currency": {
             "stringValue": "VND"
@@ -681,6 +684,12 @@
           },
           "environment": {
             "stringValue": "demo"
+          },
+          "nickname": {
+            "stringValue": "Thanh toán demo"
+          },
+          "defaultAccount": {
+            "booleanValue": true
           }
         }
       },
@@ -724,6 +733,12 @@
           },
           "environment": {
             "stringValue": "demo"
+          },
+          "nickname": {
+            "stringValue": "Thanh toán demo"
+          },
+          "defaultAccount": {
+            "booleanValue": true
           }
         }
       },
@@ -959,7 +974,7 @@
             "stringValue": "0XDWqyZj8BRutnYvAnVubWWSGGH3"
           },
           "initialBalance": {
-            "integerValue": "30000000"
+            "integerValue": "30380000"
           },
           "officerId": {
             "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
@@ -1070,7 +1085,7 @@
             "stringValue": "VcRhRNwtqaNGaSzoRWXblevVS4h1"
           },
           "initialBalance": {
-            "integerValue": "12000000"
+            "integerValue": "12550000"
           },
           "officerId": {
             "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
@@ -1181,7 +1196,7 @@
             "stringValue": "mD61XuT2dPPauFiienibloElv0K3"
           },
           "initialBalance": {
-            "integerValue": "500000"
+            "integerValue": "650000"
           },
           "officerId": {
             "stringValue": "YK104DzrHZYtw6lw2jk8BBcazB12"
